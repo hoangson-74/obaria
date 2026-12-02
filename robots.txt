@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /gio-hang/
+Disallow: /thanh-toan/
+Disallow: /cam-on/
+
+Sitemap: https://obaria.com/sitemap.xml
