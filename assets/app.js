@@ -152,18 +152,189 @@
     }));
   }
 
-  /* Tương tác chiều sâu theo con trỏ chuột trên 4 thẻ Thế giới sản phẩm */
+  /* Tương tác chiều sâu theo con trỏ chuột trên 4 chương Concept sản phẩm */
   if(!it&&!matchMedia('(pointer: coarse)').matches){
-    document.querySelectorAll('.world-card').forEach(card=>{
-      card.addEventListener('pointermove',e=>{
-        const r=card.getBoundingClientRect();
-        card.style.setProperty('--mx',(((e.clientX-r.left)/r.width-.5)*22).toFixed(1)+'px');
-        card.style.setProperty('--my',(((e.clientY-r.top)/r.height-.5)*18).toFixed(1)+'px');
+    document.querySelectorAll('.concept-sec').forEach(sec=>{
+      sec.addEventListener('pointermove',e=>{
+        const r=sec.getBoundingClientRect();
+        sec.style.setProperty('--mx',(((e.clientX-r.left)/r.width-.5)*22).toFixed(1)+'px');
+        sec.style.setProperty('--my',(((e.clientY-r.top)/r.height-.5)*18).toFixed(1)+'px');
       });
-      card.addEventListener('pointerleave',()=>{
-        card.style.setProperty('--mx','0px');card.style.setProperty('--my','0px');
+      sec.addEventListener('pointerleave',()=>{
+        sec.style.setProperty('--mx','0px');sec.style.setProperty('--my','0px');
       });
     });
+  }
+
+  /* CONCEPT 01: PHÒNG HƯƠNG OBARIA (BIẾN HÓA 3 MÙI MUSE · GRACE · DESIRE) */
+  const cSon=document.getElementById('world-son');
+  if(cSon){
+    const MUI={
+      muse:{
+        mood:'MUSE · ĐI LÀM MỖI NGÀY · DỄ HỢP NHẤT',
+        ten:'Obaria Muse — Trong trẻo như sương sớm',
+        mota:'Mùi nền nhẹ nhàng, thanh thoát và dễ hợp nhất cho lần đầu trải nghiệm. Chỉ cần 1 đường lăn mảnh trên mặt ngoài quần lót sạch để nàng luôn cảm thấy sạch sẽ, dịu êm.',
+        key:'✦ Điểm nhấn: YogaBiotics™ (postbiotic lên men Lactobacillus từ Hàn Quốc) · 0% cồn',
+        chai:'anh/cat-muse.webp',
+        t1:'Lê tươi, hoa hồng, lá xanh, quả chín, vỏ cam',
+        t2:'Hoa hồng, diên vĩ, đào chín, lan Nam Phi',
+        t3:'Hổ phách, tuyết tùng, xạ hương, đàn hương',
+        link:'san-pham/son-nuoc-hoa-vung-kin-obaria-muse/index.html',
+        cta:'xem chi tiết Obaria Muse'
+      },
+      grace:{
+        mood:'GRACE · GẶP GỠ, SỰ KIỆN · THANH LỊCH CÓ GU',
+        ten:'Obaria Grace — Thanh lịch và đọng hương sâu',
+        mota:'Trưởng thành, chỉn chu và mang dấu ấn riêng — dành cho những buổi gặp gỡ, cafe hay sự kiện khi nàng muốn sự tự tin tinh tế ở cự ly gần.',
+        key:'✦ Điểm nhấn: YogaBiotics™ (Hàn Quốc) · Đầu lăn bi kín đáo 10ml · 0% cồn',
+        chai:'anh/cat-grace.webp',
+        t1:'Hoa cam thanh lịch, dịu nhẹ tự nhiên',
+        t2:'Hoa nhài tinh tế, mềm mại nữ tính',
+        t3:'Hoắc hương, benzoin, đậu tonka, diên vĩ',
+        link:'san-pham/son-nuoc-hoa-vung-kin-obaria-grace/index.html',
+        cta:'xem chi tiết Obaria Grace'
+      },
+      desire:{
+        mood:'DESIRE · BUỔI TỐI RIÊNG TƯ · NGỌT SÂU QUYẾN RŨ',
+        ten:'Obaria Desire — Ấm áp, quyến rũ buổi tối',
+        mota:'Phiên bản đặc biệt với sắc hương ngọt sâu, ấm nồng dành riêng cho những buổi tối hẹn hò và khoảnh khắc gần gũi khó quên.',
+        key:'✦ Điểm nhấn: Phức hợp SensFeel™ for Her (hoa nhài & quả carob, Provital Tây Ban Nha)',
+        chai:'anh/cat-desire.webp',
+        t1:'Quýt chín, cam bergamot, tiêu đen, chút rum ấm',
+        t2:'Nhài Sambac, mộc lan, hoa hồng, diên vĩ',
+        t3:'Đàn hương, hoắc hương, tonka, xạ hương trắng, hổ phách',
+        link:'san-pham/son-nuoc-hoa-vung-kin-obaria-desire/index.html',
+        cta:'xem chi tiết Obaria Desire'
+      }
+    };
+    const chaiEl=document.getElementById('son-chai');
+    cSon.querySelectorAll('.son-tab').forEach(btn=>btn.addEventListener('click',()=>{
+      const k=btn.dataset.mui;
+      const d=MUI[k];if(!d)return;
+      cSon.setAttribute('data-mui',k);
+      cSon.querySelectorAll('.son-tab').forEach(x=>{x.classList.toggle('dang',x===btn);x.setAttribute('aria-selected',String(x===btn))});
+      document.getElementById('son-mood').textContent=d.mood;
+      document.getElementById('son-ten').textContent=d.ten;
+      document.getElementById('son-mota').textContent=d.mota;
+      document.getElementById('son-key').textContent=d.key;
+      document.getElementById('son-t1').textContent=d.t1;
+      document.getElementById('son-t2').textContent=d.t2;
+      document.getElementById('son-t3').textContent=d.t3;
+      const cta=document.getElementById('son-cta');cta.href=d.link;cta.textContent=d.cta;
+      if(chaiEl){chaiEl.classList.add('doi-anh');setTimeout(()=>{chaiEl.src=d.chai;chaiEl.alt=d.ten;chaiEl.classList.remove('doi-anh')},180)}
+    }));
+  }
+
+  /* CONCEPT 02: LAB DƯỠNG HỒNG OBARIA BLOOM ↔ BLOOM PREMIUM */
+  const cBloom=document.getElementById('world-bloom');
+  if(cBloom){
+    const BL={
+      thuong:{
+        hu:'anh/cat-bloom-single.webp',
+        ten:'Obaria Bloom (Hộp xanh · 50g)',
+        so:'Sở Y tế Hưng Yên: 604/26/CBMP-HY · Nhà máy Medzavy GMP',
+        note:'<b>Bản Bloom tiêu chuẩn:</b> Trọn bộ nền dưỡng sáng 2 lớp và chặn thâm 4 tầng dịu nhẹ (0% hydroquinone, corticoid, thủy ngân, paraben) — lý tưởng để bắt đầu lộ trình 2–3 tháng.',
+        link:'san-pham/kem-duong-hong-vung-kin-obaria-bloom/index.html',
+        cta:'xem chi tiết bản Bloom'
+      },
+      premium:{
+        hu:'anh/cat-bloom-prem.webp',
+        ten:'Obaria Bloom Premium (Hộp hồng · 50g)',
+        so:'Sở Y tế Hưng Yên: 669/26/CBMP-HY · Phiên bản đặc biệt',
+        note:'<b>Đặc quyền Bloom Premium:</b> Giữ nguyên trọn nền chặn thâm 4 tầng của Bloom, bổ sung phức hợp hương hoa nhài <b>SensFeel™ for Her (Tây Ban Nha)</b> và <b>Menthol bạc hà mát dịu</b> ngay khi thoa.',
+        link:'san-pham/kem-duong-hong-vung-kin-obaria-bloom-premium/index.html',
+        cta:'xem chi tiết Bloom Premium'
+      }
+    };
+    cBloom.querySelectorAll('.bloom-btn').forEach(btn=>btn.addEventListener('click',()=>{
+      const k=btn.dataset.ban, d=BL[k];if(!d)return;
+      cBloom.setAttribute('data-ban',k);
+      cBloom.querySelectorAll('.bloom-btn').forEach(x=>x.classList.toggle('dang',x===btn));
+      document.getElementById('bloom-hu').src=d.hu;
+      document.getElementById('bloom-hu-ten').textContent=d.ten;
+      document.getElementById('bloom-so').textContent=d.so;
+      document.getElementById('bloom-prem-note').innerHTML=d.note;
+      const cta=document.getElementById('bloom-cta');cta.href=d.link;cta.textContent=d.cta;
+      const cta2=document.getElementById('bloom-cta-2');
+      if(cta2){
+        cta2.href=k==='premium'?'san-pham/kem-duong-hong-vung-kin-obaria-bloom/index.html':'san-pham/kem-duong-hong-vung-kin-obaria-bloom-premium/index.html';
+        cta2.textContent=k==='premium'?'xem bản Bloom xanh':'xem bản Premium';
+      }
+    }));
+  }
+
+  /* CONCEPT 03: SPA DỊU MÁT CHUẨN ĐỨC — CHUYỂN 3 VÙNG (LÔ HỘI · TRÀ XANH · CÚC LA MÃ) */
+  const cTL=document.getElementById('world-taylong');
+  if(cTL){
+    const VUNG={
+      vungkin:{
+        tag:'03 · Dành riêng vùng kín · Cho cả Nam & Nữ',
+        ten:'Kem tẩy lông vùng kín Lô Hội Obaria',
+        mota:'Công thức êm dịu làm riêng cho vùng da nhạy cảm nhất: Muối Canxi Bruno Bock (Đức) tinh khiết 99% kết hợp nước ép lá Lô Hội, Cúc La Mã, Rau Sam và Zinc Ricinoleate khử mùi hắc — 0% paraben.',
+        nen:'anh/concept-tay-long.jpg',
+        tuyp:'anh/cat-lohoi.webp',
+        nhan:'Tuýp Lô Hội · Vùng kín',
+        link:'san-pham/kem-tay-long-lo-hoi/index.html',
+        cta:'xem kem tẩy lông Lô Hội'
+      },
+      nach:{
+        tag:'03 · Dành riêng vùng da dưới cánh tay',
+        ten:'Kem tẩy lông Trà Xanh Obaria (Vùng nách)',
+        mota:'Chiết xuất lá Trà Xanh dịu nhẹ giúp loại bỏ lông vùng nách gọn gàng trong 5–7 phút, giữ bề mặt da dưới cánh tay thoáng sạch, mịn màng mà không trầy xước như dao cạo.',
+        nen:'anh/concept-traxanh.jpg',
+        tuyp:'anh/cat-taylong.webp',
+        nhan:'Tuýp Trà Xanh · Vùng nách',
+        link:'san-pham/kem-tay-long-tra-xanh-obaria/index.html',
+        cta:'xem kem tẩy lông Trà Xanh'
+      },
+      taychan:{
+        tag:'03 · Dành cho da thường vùng tay, chân',
+        ten:'Kem tẩy lông Cúc La Mã Obaria (Da thường)',
+        mota:'Chiết xuất hoa Cúc La Mã lành tính kết hợp dưỡng ẩm dịu nhẹ, làm sạch lông tay chân nhanh gọn trong 5–7 phút để làn da ẩm mượt và lông mọc lại mềm mại hơn.',
+        nen:'anh/concept-cuclama.jpg',
+        tuyp:'anh/cat-cuclama.webp',
+        nhan:'Tuýp Cúc La Mã · Tay chân',
+        link:'san-pham/kem-tay-long-cuc-la-ma-obaria-giup-loai-bo-long-duong-am-va-lam-diu-da/index.html',
+        cta:'xem kem tẩy lông Cúc La Mã'
+      }
+    };
+    cTL.querySelectorAll('.tl-tab').forEach(btn=>btn.addEventListener('click',()=>{
+      const k=btn.dataset.vung, d=VUNG[k];if(!d)return;
+      cTL.setAttribute('data-vung',k);
+      cTL.querySelectorAll('.tl-tab').forEach(x=>x.classList.toggle('dang',x===btn));
+      document.getElementById('tl-tag').textContent=d.tag;
+      document.getElementById('tl-ten').textContent=d.ten;
+      document.getElementById('tl-mota').textContent=d.mota;
+      document.getElementById('tl-nen').src=d.nen;
+      document.getElementById('tl-tuyp').src=d.tuyp;
+      document.getElementById('tl-tuyp-nhan').textContent=d.nhan;
+      const cta=document.getElementById('tl-cta');cta.href=d.link;cta.textContent=d.cta;
+    }));
+  }
+
+  /* CONCEPT 04: HƠI ẤM 6 VỊ ĐÔNG Y — CHUYỂN 3 CẶP ẤM · THÔNG · ĐÚNG CHỖ */
+  const cMD=document.getElementById('world-miengdan');
+  if(cMD){
+    const CAP={
+      am:[
+        {nh:'Vị 01 · Bếp lửa nhỏ',ten:'Quế (Vỏ thân cây quế)',nd:'Sưởi ấm cơ thể tự nhiên với hương thơm ngọt dịu quen thuộc của chén trà ấm — không nồng hắc như dầu gió.'},
+        {nh:'Vị 02 · Giữ lửa bền lâu',ten:'Gừng khô (Can khương)',nd:'Ông bà xưa nói gừng tươi thì "đi", gừng khô thì "giữ" — kết hợp cùng quế giúp hơi ấm vừa tập trung vừa bền lâu tại vùng bụng.'}
+      ],
+      thong:[
+        {nh:'Vị 03 · Vị quốc dân ngày dâu',ten:'Ngải cứu (Lá ngải cứu)',nd:'Vị thảo dược thân thuộc từ túi ngải rang muối chườm bụng của bà và mẹ, giúp xua đi cảm giác lạnh bụng khó chịu.'},
+        {nh:'Vị 04 · Khai thông, thả lỏng',ten:'Hương phụ (Củ cỏ gấu)',nd:'Cặp đôi kinh điển của phái đẹp trong Đông y, đồng hành cùng ngải cứu giúp vùng bụng dưới và thắt lưng thả lỏng dịu êm.'}
+      ],
+      dungcho:[
+        {nh:'Vị 05 · Thảo dược của phái đẹp',ten:'Ích mẫu (Cây ích mẫu)',nd:'Vị thảo mộc gắn bó với phụ nữ từ bao đời ("có ích cho người mẹ"), hỗ trợ lưu thông nhẹ nhàng trong kỳ kinh nguyệt.'},
+        {nh:'Vị 06 · Hoa tiêu dẫn đường',ten:'Ngưu tất (Rễ ngưu tất)',nd:'Đóng vai trò như người "hoa tiêu", dẫn trọn hơi ấm của 5 vị thảo dược còn lại về đúng vùng bụng dưới và thắt lưng.'}
+      ]
+    };
+    const box=document.getElementById('cap-chi-tiet');
+    cMD.querySelectorAll('.cap-tab').forEach(btn=>btn.addEventListener('click',()=>{
+      const arr=CAP[btn.dataset.cap];if(!arr||!box)return;
+      cMD.querySelectorAll('.cap-tab').forEach(x=>x.classList.toggle('dang',x===btn));
+      box.innerHTML=arr.map(v=>`<div class="vi-thuoc"><small>${v.nh}</small><b>${v.ten}</b><p>${v.nd}</p></div>`).join('');
+    }));
   }
 
   /* Lọc sản phẩm + Nút trượt ngang dải Boutique */
