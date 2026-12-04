@@ -84,7 +84,7 @@
     });
   }
 
-  /* Menu điện thoại */
+  /* Menu điện thoại + Tìm kiếm nhanh trên toàn bộ 35 trang + Chuyển ngôn ngữ */
   const ngan=document.getElementById('ngan-menu');
   const moBtn=document.getElementById('mo-menu');
   const dongBtn=document.getElementById('dong-menu');
@@ -94,6 +94,63 @@
     if(dongBtn)dongBtn.addEventListener('click',dong);
     ngan.addEventListener('click',e=>{if(e.target===ngan||e.target.tagName==='A')dong()});
   }
+
+  const DANH_MUC_TIM=[
+    {ten:'Son nước hoa vùng kín Obaria Muse',mo:'Dạng lăn 10ml · Không cồn · Hương lê & hoa hồng · YogaBiotics™',anh:'cat-muse.webp',slug:'son-nuoc-hoa-vung-kin-obaria-muse',tu:'son nuoc hoa muse hong hang ngay di lam le hoa hong'},
+    {ten:'Son nước hoa vùng kín Obaria Grace',mo:'Dạng lăn 10ml · Không cồn · Thanh lịch, hoa cam & hoa nhài',anh:'cat-grace.webp',slug:'son-nuoc-hoa-vung-kin-obaria-grace',tu:'son nuoc hoa grace vang dong gap go hoa cam nhai'},
+    {ten:'Son nước hoa vùng kín Obaria Desire',mo:'Dạng lăn 10ml · Không cồn · SensFeel™ for Her · Buổi tối',anh:'cat-desire.webp',slug:'son-nuoc-hoa-vung-kin-obaria-desire',tu:'son nuoc hoa desire do ruou buoi toi hen ho quyen ru sensfeel'},
+    {ten:'Combo 3 Son nước hoa Obaria (Muse · Grace · Desire)',mo:'Bộ 3 thỏi 10ml không cồn · Đủ 3 kiểu ngày',anh:'concept-son.jpg',slug:'combo-3-combo-son-nuoc-hoa-vung-kin-obaria',tu:'combo bo 3 son nuoc hoa muse grace desire'},
+    {ten:'Kem dưỡng hồng vùng kín Obaria Bloom',mo:'Hũ 50g · Sáng ngay – Hồng bền · Chặn thâm 4 tầng (604/26)',anh:'cat-bloom-single.webp',slug:'kem-duong-hong-vung-kin-obaria-bloom',tu:'kem duong hong bloom hop xanh sang da chan tham 4 tang'},
+    {ten:'Kem dưỡng hồng Obaria Bloom Premium',mo:'Hũ 50g · Thêm SensFeel™ & Menthol mát dịu (669/26)',anh:'cat-bloom-prem.webp',slug:'kem-duong-hong-vung-kin-obaria-bloom-premium',tu:'kem duong hong bloom premium hop hong cao cap sensfeel menthol'},
+    {ten:'Kem tẩy lông vùng kín Lô Hội Obaria',mo:'Tuýp 50g · Muối Canxi Đức 99% · Cho cả Nam & Nữ',anh:'cat-lohoi.webp',slug:'kem-tay-long-lo-hoi',tu:'kem tay long vung kin lo hoi muoi canxi duc nam nu'},
+    {ten:'Kem tẩy lông Trà Xanh Obaria',mo:'Tuýp 50g · Chiết xuất lá Trà Xanh · Vùng nách',anh:'cat-taylong.webp',slug:'kem-tay-long-tra-xanh-obaria',tu:'kem tay long tra xanh vung nach duoi canh tay'},
+    {ten:'Kem tẩy lông Cúc La Mã Obaria',mo:'Tuýp 50g · Chiết xuất Cúc La Mã · Tay chân da thường',anh:'cat-cuclama.webp',slug:'kem-tay-long-cuc-la-ma-obaria-giup-loai-bo-long-duong-am-va-lam-diu-da',tu:'kem tay long cuc la ma tay chan da thuong'},
+    {ten:'Miếng dán đau bụng kinh 6 vị thảo dược Obaria',mo:'Hộp 6 miếng · 3 cặp Ấm – Thông – Đúng chỗ · TBYT Loại A',anh:'cat-miengdan.webp',slug:'mieng-dan-dau-bung-kinh-thao-duoc-obaria',tu:'mieng dan dau bung kinh ngay dau thao duoc ngai cuu gung que dong y'}
+  ];
+  const boDau=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
+  const ganTim=(formId,inpId,boxId)=>{
+    const f=document.getElementById(formId),inp=document.getElementById(inpId),box=document.getElementById(boxId);
+    if(!f||!inp||!box)return;
+    const render=()=>{
+      const q=boDau(inp.value);
+      const ds=q?DANH_MUC_TIM.filter(x=>boDau(x.ten+' '+x.mo+' '+x.tu).includes(q)):DANH_MUC_TIM.slice(0,4);
+      box.innerHTML=ds.length
+        ? ds.slice(0,6).map(x=>`<a href="${ROOT}san-pham/${x.slug}/index.html"><img src="${ROOT}anh/${x.anh}" alt=""><span><b>${x.ten}</b><small>${x.mo}</small></span></a>`).join('')
+        : `<div class="trong-tim">Chưa thấy sản phẩm khớp "${inp.value}". <a href="${ROOT}san-pham/index.html" style="display:inline;padding:0;color:var(--do);text-decoration:underline">Xem đủ 10 sản phẩm →</a></div>`;
+      box.hidden=false;
+    };
+    inp.addEventListener('focus',render);
+    inp.addEventListener('input',render);
+    f.addEventListener('submit',e=>{
+      e.preventDefault();
+      const first=box.querySelector('a[href]');
+      if(first&&boDau(inp.value))location.href=first.getAttribute('href');
+      else render();
+    });
+    document.addEventListener('click',e=>{if(!f.contains(e.target))box.hidden=true});
+    inp.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();box.hidden=true;inp.blur()}});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')box.hidden=true});
+  };
+  ganTim('form-tim','input-tim','goi-y-tim');
+  ganTim('form-tim-mb','input-tim-mb','goi-y-tim-mb');
+
+  const moTimBtn=document.getElementById('mo-tim-mb');
+  const timMb=document.getElementById('tim-mb');
+  const inpTimMb=document.getElementById('input-tim-mb');
+  if(moTimBtn&&timMb){
+    moTimBtn.addEventListener('click',()=>{
+      timMb.hidden=!timMb.hidden;
+      if(!timMb.hidden&&inpTimMb)setTimeout(()=>inpTimMb.focus(),60);
+    });
+  }
+
+  document.querySelectorAll('.co-ngon-ngu .co').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.co-ngon-ngu .co').forEach(x=>x.classList.toggle('dang',x===btn));
+    if(btn.dataset.lang==='en'){
+      const t=document.getElementById('toast-gio');
+      if(t){t.innerHTML='<span>Phiên bản tiếng Anh (EN) đang được Obaria hoàn thiện.</span>';t.classList.add('hien-ra');setTimeout(()=>t.classList.remove('hien-ra'),2600)}
+    }
+  }));
 
   /* Giỏ hàng đồng bộ toàn bộ 35 trang */
   const KEY='obaria_gio_hang_v1';
@@ -488,7 +545,14 @@
       const maxS=Math.max(1,document.documentElement.scrollHeight-vh);
       thanhCuon.style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/maxS)).toFixed(4)+')';
     }
-    if(dau)dau.classList.toggle('troi',scrollY>40);
+    if(dau){
+      const dangTroi=scrollY>110;
+      dau.classList.toggle('troi',dangTroi);
+      if(dangTroi){
+        const gy=document.getElementById('goi-y-tim');
+        if(gy&&!gy.hidden){gy.hidden=true;const itm=document.getElementById('input-tim');if(itm)itm.blur()}
+      }
+    }
     if(!it)toc.forEach(el=>{
       if(el.classList.contains('nguoi')&&dt()){el.style.transform='';return}
       const r=el.parentElement.getBoundingClientRect();

@@ -17,29 +17,94 @@
 <meta property="og:url" content="https://obaria.com/gio-hang/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@200;300;400;500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@200;300;400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <div class="thanh-cuon" id="thanh-cuon" aria-hidden="true"></div>
-<header class="dau" id="dau">
-  <a class="logo logo-lap-lanh" href="../index.html" aria-label="Obaria, về trang chủ">
-    <span class="logo-anh"><img src="../anh/logo-hd.png" alt="Obaria"><span class="logo-quet" aria-hidden="true"></span></span>
-    <svg class="sao s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z"/></svg><svg class="sao s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z"/></svg><svg class="sao s3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z"/></svg>
-  </a>
-  <nav>
-    <a href="../index.html">Trang chủ</a>
-    <a href="../san-pham/index.html">Sản phẩm</a>
-    <a href="../blog/index.html">Blog &amp; Kiến thức</a>
-    <a href="../gioi-thieu/index.html">Giới thiệu</a>
-    <a href="../diem-ban/index.html">Điểm bán</a>
-    <a href="../faq-cau-hoi-thuong-gap/index.html">Hỏi đáp</a>
-  </nav>
-  <div class="phai">
-    <a class="chu-mt" href="../lien-he/index.html">Tư vấn</a>
-    <a href="../san-pham/index.html" aria-label="Tìm sản phẩm"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
-    <a class="gio" href="../gio-hang/index.html" aria-label="Giỏ hàng"><svg class="icon" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b>0</b></a>
-    <button class="menu" id="mo-menu" aria-label="Mở menu"><svg class="icon" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+<header class="dau-wrap" id="dau">
+  <div class="dau-noi">
+    <a class="logo-chinh logo-lap-lanh" href="../index.html" aria-label="Obaria, về trang chủ">
+      <span class="logo-anh"><img src="../anh/logo-hd.png" alt="Obaria"><span class="logo-quet" aria-hidden="true"></span></span>
+      <svg class="sao s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z"/></svg><svg class="sao s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z"/></svg><svg class="sao s3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z"/></svg>
+    </a>
+  </div>
+
+  <!-- TẦNG 1: THANH TIỆN ÍCH TRẮNG (HOTLINE · TÌM KIẾM THẬT · NHÃN ĐỎ · GIỎ · TÀI KHOẢN · CỜ VN/EN) -->
+  <div class="dau-tren">
+    <div class="khung-chuan dau-tren-in">
+      <a class="hotline-dau" href="tel:0886086515" aria-label="Gọi Hotline Obaria 0886.086.515">
+        <svg class="ic-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.6 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+        <span>0886.086.515</span>
+      </a>
+
+      <form class="o-tim" id="form-tim" role="search" autocomplete="off">
+        <input type="search" id="input-tim" placeholder="Bạn muốn tìm gì?" aria-label="Tìm kiếm sản phẩm Obaria">
+        <button type="submit" aria-label="Tìm kiếm"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+        <div class="goi-y-tim" id="goi-y-tim" hidden></div>
+      </form>
+
+      <a class="nhan-do-dau nut-lap-lanh" href="../chinh-sach-giao-hang-thanh-toan/index.html">
+        <b>GIAO KÍN ĐÁO</b>
+        <span>CHE TÊN SẢN PHẨM · COD</span>
+      </a>
+
+      <div class="tien-ich-phai">
+        <a class="gio gio-do" href="../gio-hang/index.html" aria-label="Giỏ hàng">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L21.5 7H6"/></svg>
+          <b>0</b>
+        </a>
+        <a class="ic-tk" href="../lien-he/index.html" aria-label="Tài khoản và tư vấn kín đáo" title="Tư vấn &amp; Tra cứu đơn">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+        </a>
+        <div class="co-ngon-ngu" aria-label="Chọn ngôn ngữ">
+          <button type="button" class="co dang" data-lang="vi" title="Tiếng Việt" aria-label="Tiếng Việt">
+            <svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#DA251D"/><polygon points="15,4.2 16.4,8.6 21,8.6 17.3,11.3 18.7,15.7 15,13 11.3,15.7 12.7,11.3 9,8.6 13.6,8.6" fill="#FFFF00"/></svg>
+          </button>
+          <button type="button" class="co" data-lang="en" title="English" aria-label="English">
+            <svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="3.4"/><path d="M0 0L30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.8"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="5.2"/><path d="M15 0V20M0 10H30" stroke="#C8102E" stroke-width="3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TẦNG 2: THANH MENU HỒNG ĐÀO TRÀN NGANG CHỮ SERIF ĐỎ CỠ LỚN + MEGA MENU 4 DÒNG -->
+  <div class="dau-duoi">
+    <div class="khung-chuan dau-duoi-in">
+      <nav class="menu-chinh" aria-label="Điều hướng chính">
+        <a href="../gioi-thieu/index.html">GIỚI THIỆU</a>
+        <div class="muc-co-con">
+          <a href="../san-pham/index.html">SẢN PHẨM <span class="mui-ten" aria-hidden="true">▾</span></a>
+          <div class="mega-menu" role="menu">
+            <a href="../san-pham/index.html?nhom=son"><img src="../anh/cat-muse.webp" alt=""><span><b>Son nước hoa 10ml</b><small>Muse · Grace · Desire · Không cồn</small></span></a>
+            <a href="../san-pham/index.html?nhom=bloom"><img src="../anh/cat-bloom-single.webp" alt=""><span><b>Kem dưỡng hồng Bloom</b><small>Bản Bloom &amp; Premium · Chặn thâm 4 tầng</small></span></a>
+            <a href="../san-pham/index.html?nhom=tay-long"><img src="../anh/cat-lohoi.webp" alt=""><span><b>Kem tẩy lông Đức 99%</b><small>Lô Hội · Trà Xanh · Cúc La Mã</small></span></a>
+            <a href="../san-pham/index.html?nhom=mieng-dan"><img src="../anh/cat-miengdan.webp" alt=""><span><b>Miếng dán 6 vị thảo dược</b><small>3 cặp Ấm – Thông – Đúng chỗ · TBYT Loại A</small></span></a>
+          </div>
+        </div>
+        <a href="../blog/index.html">TIN TỨC</a>
+        <a href="../diem-ban/index.html">ĐIỂM BÁN</a>
+        <a href="../faq-cau-hoi-thuong-gap/index.html">HỎI ĐÁP</a>
+        <a href="../lien-he/index.html">LIÊN HỆ</a>
+      </nav>
+
+      <!-- Cụm nút nhanh hiện khi cuộn gọn trên máy tính & luôn hiện trên điện thoại -->
+      <div class="phai-duoi">
+        <button type="button" class="nut-ic-tim" id="mo-tim-mb" aria-label="Mở ô tìm kiếm"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+        <a class="gio gio-duoi" href="../gio-hang/index.html" aria-label="Giỏ hàng"><svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L21.5 7H6"/></svg><b>0</b></a>
+        <button type="button" class="menu" id="mo-menu" aria-label="Mở menu"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thanh tìm kiếm thả xuống cho điện thoại -->
+  <div class="tim-mb" id="tim-mb" hidden>
+    <form class="o-tim" id="form-tim-mb" role="search" autocomplete="off">
+      <input type="search" id="input-tim-mb" placeholder="Tìm sản phẩm Obaria (Muse, Bloom, tẩy lông, miếng dán...)" aria-label="Tìm kiếm">
+      <button type="submit" aria-label="Tìm"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <div class="goi-y-tim" id="goi-y-tim-mb" hidden></div>
+    </form>
   </div>
 </header>
 
@@ -51,14 +116,16 @@
     </div>
     <div class="ds">
       <a href="../index.html">Trang chủ</a>
-      <a href="../san-pham/index.html">Tất cả 10 sản phẩm</a>
-      <a href="../blog/index.html">Blog kiến thức &amp; 19 Bài báo</a>
-      <a href="../gioi-thieu/index.html">Câu chuyện &amp; Chuẩn Dược phẩm</a>
+      <a href="../gioi-thieu/index.html">Giới thiệu &amp; Chuẩn Dược phẩm</a>
+      <a href="../san-pham/index.html">Tất cả 10 sản phẩm Obaria</a>
+      <a href="../blog/index.html">Tin tức, Blog &amp; 19 Bài báo</a>
       <a href="../diem-ban/index.html">Hệ thống điểm bán chính hãng</a>
-      <a href="../faq-cau-hoi-thuong-gap/index.html">Câu hỏi thường gặp</a>
-      <a href="../gio-hang/index.html">Giỏ hàng &amp; Đặt hàng kín đáo</a>
+      <a href="../faq-cau-hoi-thuong-gap/index.html">Hỏi đáp thường gặp</a>
+      <a href="../lien-he/index.html">Liên hệ tư vấn kín đáo</a>
+      <a href="../gio-hang/index.html">Giỏ hàng &amp; Đặt hàng</a>
       <a href="../bao-cao-hang-gia/index.html">Kiểm tra &amp; Báo cáo hàng giả</a>
     </div>
+    <a class="hotline-menu-mb" href="tel:0886086515">Hotline tư vấn: 0886.086.515</a>
   </div>
 </div>
 
