@@ -9,15 +9,17 @@ RewriteRule ^(.*)$ https://obaria.com/$1 [L,R=301]
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
 RewriteRule ^(.*)index\.html$ https://obaria.com/$1 [R=301,L]
 
-# Chuyển hướng 301 tham số ?nhom=... cũ sang 4 thư mục danh mục chuẩn SEO
+# Chuyển hướng 301 tham số ?nhom=... và tên thư mục cũ sang 4 thư mục danh mục chuẩn SEO
 RewriteCond %{QUERY_STRING} (^|&)nhom=son(&|$) [NC]
 RewriteRule ^san-pham/?$ /san-pham/son-nuoc-hoa-vung-kin/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)nhom=bloom(&|$) [NC]
-RewriteRule ^san-pham/?$ /san-pham/kem-duong-hong-vung-kin/? [R=301,L]
+RewriteRule ^san-pham/?$ /san-pham/kem-lam-hong-vung-kin/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)nhom=mieng-dan(&|$) [NC]
 RewriteRule ^san-pham/?$ /san-pham/mieng-dan-dau-bung-kinh/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)nhom=tay-long(&|$) [NC]
-RewriteRule ^san-pham/?$ /san-pham/kem-tay-long/? [R=301,L]
+RewriteRule ^san-pham/?$ /san-pham/bo-san-pham-tay-long/? [R=301,L]
+RewriteRule ^san-pham/kem-duong-hong-vung-kin/?$ /san-pham/kem-lam-hong-vung-kin/ [R=301,L]
+RewriteRule ^san-pham/kem-tay-long/?$ /san-pham/bo-san-pham-tay-long/ [R=301,L]
 
 # Chuyển hướng 301 toàn bộ URL cũ đã gom gọn để không mất thứ hạng Google
 RewriteRule ^shop/?$ /san-pham/ [R=301,L]

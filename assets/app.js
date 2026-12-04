@@ -135,16 +135,16 @@
   }
 
   const DANH_MUC_TIM=[
-    {ten:'Son nước hoa vùng kín Obaria Muse 10ml',mo:'Trong trẻo hằng ngày · Không cồn · YogaBiotics™',anh:'cat-muse.webp',slug:'son-nuoc-hoa-vung-kin-obaria-muse',tu:'son nuoc hoa muse hong hang ngay di lam le hoa hong'},
-    {ten:'Son nước hoa vùng kín Obaria Grace 10ml',mo:'Thanh lịch đi làm · Hoa cam, hoa nhài, quả óc chó',anh:'cat-grace.webp',slug:'son-nuoc-hoa-vung-kin-obaria-grace',tu:'son nuoc hoa grace vang dong di lam gap khach hoa cam nhai'},
-    {ten:'Son nước hoa vùng kín Obaria Desire 10ml',mo:'Phiên bản đặc biệt hẹn hò · SensFeel™ for Her',anh:'cat-desire.webp',slug:'son-nuoc-hoa-vung-kin-obaria-desire',tu:'son nuoc hoa desire do ruou buoi toi hen ho cap doi sensfeel'},
-    {ten:'Bộ 3 đủ mood Son nước hoa Obaria (3 × 10ml)',mo:'Trọn bộ Muse · Grace · Desire · Đổi hương mỗi dịp',anh:'concept-son.jpg',slug:'combo-3-combo-son-nuoc-hoa-vung-kin-obaria',tu:'combo bo 3 du mood son nuoc hoa muse grace desire'},
-    {ten:'Kem dưỡng hồng vùng kín Obaria Bloom 50g',mo:'Hộp xanh · Dịu ẩm mỗi ngày · 4 chốt chăm sóc',anh:'cat-bloom-single.webp',slug:'kem-duong-hong-vung-kin-obaria-bloom',tu:'kem duong hong bloom hop xanh sang da 4 chot'},
-    {ten:'Kem dưỡng hồng Obaria Bloom Premium 50g',mo:'Hộp hồng · Thêm hương hoa nhài SensFeel™ & Menthol',anh:'cat-bloom-prem.webp',slug:'kem-duong-hong-vung-kin-obaria-bloom-premium',tu:'kem duong hong bloom premium hop hong cao cap sensfeel menthol'},
-    {ten:'Kem tẩy lông vùng kín Lô Hội Obaria 50g',mo:'Bộ sản phẩm tẩy lông · Cho Nam & Nữ · Sạch gọn 5–7 phút',anh:'cat-lohoi.webp',slug:'kem-tay-long-lo-hoi',tu:'bo san pham tay long kem tay long vung kin lo hoi muoi canxi nam nu'},
-    {ten:'Kem tẩy lông Trà Xanh Obaria 50g',mo:'Bộ sản phẩm tẩy lông · Chiết xuất lá Trà Xanh · Vùng nách',anh:'cat-taylong.webp',slug:'kem-tay-long-tra-xanh-obaria',tu:'bo san pham tay long kem tay long tra xanh vung nach duoi canh tay'},
-    {ten:'Kem tẩy lông Cúc La Mã Obaria 50g',mo:'Bộ sản phẩm tẩy lông · Chiết xuất Cúc La Mã · Dành cho da thường',anh:'cat-cuclama.webp',slug:'kem-tay-long-cuc-la-ma-obaria-giup-loai-bo-long-duong-am-va-lam-diu-da',tu:'bo san pham tay long kem tay long cuc la ma da thuong'},
-    {ten:'Miếng dán đau bụng kinh 6 vị thảo dược Obaria',mo:'Hộp 6 miếng (3 túi zip) · 3 cặp Ấm – Thông – Đúng chỗ',anh:'cat-miengdan.webp',slug:'mieng-dan-dau-bung-kinh-thao-duoc-obaria',tu:'mieng dan dau bung kinh ngay dau thao duoc ngai cuu gung que dong y'}
+    {ten:'Combo 3 Son nước hoa vùng kín Obaria',mo:'Trọn bộ Desire · Muse · Grace · Tiết kiệm 378k',anh:'concept-son.jpg',slug:'combo-3-combo-son-nuoc-hoa-vung-kin-obaria',tu:'combo bo 3 son nuoc hoa vung kin obaria desire muse grace'},
+    {ten:'Son nước hoa vùng kín Obaria Desire 10ml',mo:'★ Bản Đặc Biệt · Ngọt ấm hẹn hò · SensFeel™ for Her',anh:'cat-desire.webp',slug:'son-nuoc-hoa-vung-kin-obaria-desire',tu:'son nuoc hoa vung kin desire do ruou buoi toi hen ho cap doi sensfeel ban dac biet'},
+    {ten:'Son nước hoa vùng kín Obaria Muse 10ml',mo:'Trong trẻo hằng ngày · Không cồn · YogaBiotics™',anh:'cat-muse.webp',slug:'son-nuoc-hoa-vung-kin-obaria-muse',tu:'son nuoc hoa vung kin muse hong hang ngay di lam le hoa hong'},
+    {ten:'Son nước hoa vùng kín Obaria Grace 10ml',mo:'Thanh lịch sang trọng · Hoa cam, hoa nhài, quả óc chó',anh:'cat-grace.webp',slug:'son-nuoc-hoa-vung-kin-obaria-grace',tu:'son nuoc hoa vung kin grace vang dong di lam gap khach hoa cam nhai'},
+    {ten:'Kem làm hồng vùng kín Obaria Bloom Premium 50g',mo:'★ Bản Đặc Biệt hộp hồng · SensFeel™ & Menthol mát lạnh',anh:'cat-bloom-prem.webp',slug:'kem-duong-hong-vung-kin-obaria-bloom-premium',tu:'kem lam hong duong hong vung kin bloom premium hop hong cao cap sensfeel menthol ban dac biet'},
+    {ten:'Kem làm hồng vùng kín Obaria Bloom 50g',mo:'Bản Thường hộp xanh · Dịu ẩm mỗi ngày · 4 chốt chăm sóc',anh:'cat-bloom-single.webp',slug:'kem-duong-hong-vung-kin-obaria-bloom',tu:'kem lam hong duong hong vung kin bloom hop xanh sang da 4 chot'},
+    {ten:'Miếng dán đau bụng kinh Obaria',mo:'Hộp 6 miếng (3 túi zip) · 6 vị thảo dược Đông y · Ấm êm kín đáo',anh:'cat-miengdan.webp',slug:'mieng-dan-dau-bung-kinh-thao-duoc-obaria',tu:'mieng dan dau bung kinh obaria ngay dau thao duoc ngai cuu gung que dong y'},
+    {ten:'Kem tẩy lông vùng kín Lô Hội Obaria 50g',mo:'Bộ sản phẩm tẩy lông Obaria · Cho Nam & Nữ · Sạch gọn 5–7 phút',anh:'cat-lohoi.webp',slug:'kem-tay-long-lo-hoi',tu:'bo san pham tay long kem tay long vung kin lo hoi muoi canxi nam nu'},
+    {ten:'Kem tẩy lông Trà Xanh Obaria 50g',mo:'Bộ sản phẩm tẩy lông Obaria · Chiết xuất lá Trà Xanh · Vùng nách',anh:'cat-taylong.webp',slug:'kem-tay-long-tra-xanh-obaria',tu:'bo san pham tay long kem tay long tra xanh vung nach duoi canh tay'},
+    {ten:'Kem tẩy lông Cúc La Mã Obaria 50g',mo:'Bộ sản phẩm tẩy lông Obaria · Chiết xuất Cúc La Mã · Cho da thường',anh:'cat-cuclama.webp',slug:'kem-tay-long-cuc-la-ma-obaria-giup-loai-bo-long-duong-am-va-lam-diu-da',tu:'bo san pham tay long kem tay long cuc la ma da thuong'}
   ];
   const boDau=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
   const ganTim=(formId,inpId,boxId)=>{
@@ -536,14 +536,14 @@
     }
   }
 
-  /* CONCEPT 02: KEM DƯỠNG HỒNG OBARIA BLOOM — HIỂN THỊ RIÊNG BIỆT TỪNG PHIÊN BẢN (BẤM BẢN NÀO CHỈ HIỆN BẢN ĐÓ) */
+  /* CONCEPT 02: KEM LÀM HỒNG VÙNG KÍN OBARIA BLOOM — HIỂN THỊ RIÊNG BIỆT TỪNG PHIÊN BẢN */
   const cBloom=document.getElementById('world-bloom');
   if(cBloom){
     const BL={
       thuong:{
-        tag:'02 · Kem dưỡng hồng Obaria Bloom 50g · Phiên bản Thường hộp xanh',
+        tag:'02 · Kem làm hồng vùng kín Obaria Bloom · Phiên bản Thường hộp xanh',
         badge:'✦ Bloom Thường · Hộp xanh dịu ẩm mỗi ngày',
-        title:'Obaria Bloom — Dịu ẩm và dưỡng hồng nhẹ nhàng mỗi ngày',
+        title:'Kem làm hồng vùng kín Obaria Bloom — Dịu ẩm và đều màu nhẹ nhàng mỗi ngày',
         lead:'Lựa chọn tập trung trọn vẹn vào nuôi dưỡng vùng da nhạy cảm mềm mịn, sáng đều và hồng hào tự nhiên ngay tại nhà — không xâm lấn, không chứa hydroquinone hay corticoid.',
         feats:[
           {b:'Hiệu ứng bề mặt tức thì',h:'2 lớp sáng mịn bên ngoài',p:'Chất kem mỏng mịn thấm nhanh giúp bề mặt da trông sáng đều ngay khi thoa, khô thoáng và không gây nhờn bết hay dính áo.'},
@@ -553,10 +553,10 @@
         cta:'Xem chi tiết Bloom Thường'
       },
       premium:{
-        tag:'02 · Kem dưỡng hồng Obaria Bloom 50g · Phiên bản Đặc Biệt',
+        tag:'02 · Kem làm hồng vùng kín Obaria Bloom · Phiên bản Đặc Biệt',
         badge:'★ Bản Đặc Biệt · SensFeel™ & Menthol mát lạnh',
-        title:'Obaria Bloom Premium — Dưỡng hồng quyến rũ & mát lạnh tức thì',
-        lead:'Giữ trọn 100% nền 4 chốt dưỡng hồng bền bỉ của Obaria Bloom, bản Đặc Biệt nâng tầm trải nghiệm với phức hợp hương nữ tính <b>SensFeel™ for Her</b> và tinh chất lá bạc hà mát lạnh ngay khi thoa.',
+        title:'Kem làm hồng vùng kín Obaria Bloom Premium — Quyến rũ & mát lạnh tức thì',
+        lead:'Giữ trọn 100% nền 4 chốt nuôi dưỡng bền bỉ của Obaria Bloom, Bản Đặc Biệt nâng tầm trải nghiệm với phức hợp hương nữ tính <b>SensFeel™ for Her</b> và tinh chất lá bạc hà mát lạnh ngay khi thoa.',
         feats:[
           {b:'Độc quyền Bản Đặc Biệt',h:'SensFeel™ for Her là gì?',p:'Phức hợp cao cấp từ hoa nhài và quả carob do Provital (Tây Ban Nha) phát triển, mang lại sắc hương nữ tính đầy lôi cuốn giúp nàng tự tin tỏa sức hút tự nhiên.'},
           {b:'Trải nghiệm giác quan tức thì',h:'Menthol mát lạnh bạc hà',p:'Tạo cảm giác the mát, thoáng nhẹ và sảng khoái ngay sau khi thoa, chất kem mịn mượt thấm nhanh không nhờn bết, không chứa corticoid hay hydroquinone.'}
@@ -689,11 +689,11 @@
   const cacThe=luoiSp?[...luoiSp.querySelectorAll('.the')]:[];
   if(cacThe.length){
     const NHOM_INFO={
-      'tat-ca':{h:'Danh mục sản phẩm Obaria',p:'Trọn bộ 4 dòng sản phẩm chăm sóc vùng riêng tư theo quy chuẩn dược phẩm: Son nước hoa không cồn, Kem dưỡng hồng Obaria Bloom, Miếng dán 6 vị thảo dược và Bộ sản phẩm tẩy lông Obaria.'},
-      'son':{h:'Son nước hoa vùng kín Obaria 10ml',p:'Trọn bộ 3 sắc hương không cồn (Bộ 3 đủ mood · Desire · Muse · Grace) thiết kế đầu bi lăn 10ml tinh tế và kín đáo.'},
-      'bloom':{h:'Kem dưỡng hồng Obaria Bloom 50g',p:'Gồm Bản Đặc Biệt Bloom Premium (SensFeel™ & Menthol mát lạnh) và Bloom Bản Thường dịu ẩm, khuyên dùng theo lộ trình 3 tháng.'},
-      'mieng-dan':{h:'Miếng dán 6 vị thảo dược Đông y Obaria',p:'Cao dán thảo dược phối hợp 6 vị Đông y theo 3 cặp Ấm – Thông – Đúng chỗ, làm ấm bụng êm dịu và hỗ trợ giảm đau bụng trong kỳ kinh nguyệt.'},
-      'tay-long':{h:'Bộ sản phẩm tẩy lông Obaria',p:'Kết hợp Muối Canxi lành tính tinh khiết 99% nhập khẩu từ Đức và chiết xuất thảo dược dịu mát cho vùng kín (Lô Hội), vùng nách (Trà Xanh) và da thường (Cúc La Mã).'}
+      'tat-ca':{h:'Danh mục sản phẩm Obaria',p:'Trọn bộ 4 dòng sản phẩm chăm sóc vùng riêng tư theo quy chuẩn dược phẩm: Son nước hoa vùng kín Obaria, Kem làm hồng vùng kín Obaria Bloom, Miếng dán đau bụng kinh Obaria và Bộ sản phẩm tẩy lông Obaria.'},
+      'son':{h:'Son nước hoa vùng kín Obaria',p:'Trọn bộ 3 sắc hương không cồn (Combo 3 · Desire · Muse · Grace) thiết kế đầu bi lăn 10ml tinh tế và kín đáo.'},
+      'bloom':{h:'Kem làm hồng vùng kín Obaria Bloom',p:'Gồm Bản Đặc Biệt Bloom Premium (SensFeel™ & Menthol mát lạnh) và Bloom Thường dịu ẩm, khuyên dùng theo lộ trình 3 tháng.'},
+      'mieng-dan':{h:'Miếng dán đau bụng kinh Obaria',p:'Cao dán thảo dược phối hợp 6 vị Đông y theo 3 cặp Ấm – Thông – Đúng chỗ, làm ấm bụng êm dịu và hỗ trợ giảm đau bụng trong kỳ kinh nguyệt.'},
+      'tay-long':{h:'Bộ sản phẩm tẩy lông Obaria',p:'Kết hợp Muối Canxi lành tính tinh khiết 99% nhập khẩu từ Đức và chiết xuất thảo dược dịu mát: Kem tẩy lông vùng kín Lô Hội, Kem tẩy lông Trà Xanh và Kem tẩy lông Cúc La Mã.'}
     };
     const pTitle=document.getElementById('sp-page-title'),pDesc=document.getElementById('sp-page-desc');
     const locTheo=nhom=>{
@@ -824,25 +824,58 @@
     },2200);
   }
 
-  /* Khối Đặt hàng đếm ngược trên trang chủ (giống trang gốc obaria.com + chọn đủ 4 dòng sản phẩm) */
+  /* Khối Đặt hàng đếm ngược trên trang chủ (giống trang gốc obaria.com + hiện giá gốc, giá ưu đãi & tự tính Combo!) */
   const fNhanh=document.getElementById('form-dat-nhanh');
   if(fNhanh){
     const oCards=[...fNhanh.querySelectorAll('.op-card')];
     const sumBar=document.getElementById('order-summary-bar');
     const capNhatTomTat=()=>{
       const chosen=[];
-      let total=0;
+      const qtyByKey={};
+      let total=0, rawGoc=0, rawBan=0, hasConsult=false;
       oCards.forEach(c=>{
         const v=Math.max(0,parseInt(c.querySelector('input').value,10)||0);
+        const k=c.dataset.opKey||'';
+        qtyByKey[k]=v;
         c.classList.toggle('co-chon',v>0);
-        if(v>0){total+=v;chosen.push(`${c.dataset.opName.replace('Son nước hoa ','').replace('Kem dưỡng hồng ','').replace('Kem tẩy lông ','')} ×${v}`)}
+        if(v>0){
+          total+=v;
+          chosen.push(`${c.dataset.opShort||c.dataset.opName} ×${v}`);
+          const g=+c.dataset.opGia||0, goc=+c.dataset.opGoc||g;
+          if(g>0){rawBan+=g*v; rawGoc+=goc*v}else{hasConsult=true}
+        }
       });
+      /* Tự động tính ưu đãi Combo chính hãng (Bộ 3 Son 889k, Combo 3 Bloom, Combo 2/3 Miếng dán, Combo 2/3 Lô Hội) */
+      let finalBan=rawBan;
+      const dQ=qtyByKey.desire||0, mQ=qtyByKey.muse||0, gQ=qtyByKey.grace||0;
+      const sonSet=Math.min(dQ,mQ,gQ);
+      if(sonSet>0){ finalBan -= sonSet*((369000+349000+319000)-889000); }
+      const bpQ=qtyByKey.bloom_prem||0;
+      if(bpQ>=3){ finalBan -= Math.floor(bpQ/3)*(649000*3-1834000); }
+      const btQ=qtyByKey.bloom_thuong||0;
+      if(btQ>=3){ finalBan -= Math.floor(btQ/3)*(549000*3-1535000); }
+      const mdQ=qtyByKey.mieng_dan||0;
+      if(mdQ>=3){ finalBan -= Math.floor(mdQ/3)*(179000*3-389000); const rem=mdQ%3; if(rem===2)finalBan-=(179000*2-269000); }
+      else if(mdQ===2){ finalBan -= (179000*2-269000); }
+      const lhQ=qtyByKey.lo_hoi||0;
+      if(lhQ>=3){ finalBan -= Math.floor(lhQ/3)*(299000*3-779000); const rem=lhQ%3; if(rem===2)finalBan-=(299000*2-549000); }
+      else if(lhQ===2){ finalBan -= (299000*2-549000); }
+
+      const tietKiem=Math.max(0,rawGoc-finalBan);
       if(sumBar){
-        sumBar.innerHTML=total
-          ? `Đang chọn: <b>${total} sản phẩm</b> (${chosen.join(', ')})`
-          : `Vui lòng chọn ít nhất 1 sản phẩm bên trên để đặt hàng nhanh.`;
+        if(!total){
+          sumBar.innerHTML='Vui lòng chọn ít nhất 1 sản phẩm bên trên để xem giá ưu đãi &amp; đặt hàng nhanh.';
+        }else{
+          const priceLine=finalBan>0
+            ? `<div style="margin-top:6px;display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:10px">`
+              + `<span>Tổng ưu đãi: <b style="color:var(--do);font-family:'Playfair Display',serif;font-size:21px">${fmtVnd(finalBan)}${hasConsult?' + SP báo giá':''}</b></span>`
+              + (rawGoc>finalBan?`<s style="color:#9B8488;font-size:13.5px">${fmtVnd(rawGoc)}</s><span style="padding:2px 10px;border-radius:999px;background:rgba(142,25,22,.1);color:var(--do);font-size:12px;font-weight:600">Tiết kiệm ${fmtVnd(tietKiem)} · Freeship</span>`:'<span style="color:var(--do);font-size:12.5px;font-weight:500">· Freeship toàn quốc</span>')
+              + `</div>`
+            : `<div style="margin-top:5px;color:var(--do);font-weight:500">Tư vấn viên sẽ báo giá ưu đãi chính hãng ngay khi xác nhận · Freeship toàn quốc</div>`;
+          sumBar.innerHTML=`<div>Đang chọn: <b>${total} sản phẩm</b> (${chosen.join(', ')})</div>${priceLine}`;
+        }
       }
-      return {total,chosen};
+      return {total,chosen,finalBan};
     };
     fNhanh.querySelectorAll('.ocat-tab').forEach(tab=>tab.addEventListener('click',()=>{
       const cat=tab.dataset.ocat;
@@ -872,7 +905,7 @@
     });
   }
 
-  /* Hiệu ứng cuộn: thanh tiến trình + header + sản phẩm/thảo mộc bay + Danh mục sản phẩm 4 dòng đổi nền theo cuộn & bấm */
+  /* Hiệu ứng cuộn: thanh tiến trình + header + sản phẩm/thảo mộc bay + Danh mục sản phẩm 4 dòng đủ phiên bản */
   const dau=document.getElementById('dau');
   const thanhCuon=document.getElementById('thanh-cuon');
   const toc=[...document.querySelectorAll('[data-toc]')];
@@ -880,42 +913,42 @@
   const vongSec=document.getElementById('sp');
   const nenLua=vongSec?vongSec.querySelector('.nen-lua'):null;
   const spGiuaWrap=document.getElementById('sp-giua');
-  const spGiua=[...document.querySelectorAll('#sp-giua img')];
+  const spGiua=[...document.querySelectorAll('#sp-giua .vong-group')];
   const vongTabs=vongSec?[...vongSec.querySelectorAll('.vong-tab')]:[];
   const vNotes=[document.getElementById('vn-1'),document.getElementById('vn-2'),document.getElementById('vn-3')];
   const vTen=document.getElementById('vong-ten');
   const vLink=document.getElementById('vong-link');
   const DM_DONG=[
     {
-      theme:'son',ten:'Son nước hoa vùng kín Obaria',btn:'Xem tất cả Son nước hoa →',link:'san-pham/son-nuoc-hoa-vung-kin/index.html',
+      theme:'son',ten:'Son nước hoa vùng kín Obaria',btn:'Xem Son nước hoa vùng kín Obaria →',link:'san-pham/son-nuoc-hoa-vung-kin/index.html',
       notes:[
-        {sm:'Điểm nổi bật 01',h:'3 sắc hương tinh tế',p:'Muse trong trẻo hằng ngày, Grace sang trọng đi làm và Desire ngọt ấm cho buổi hẹn hò.'},
+        {sm:'Điểm nổi bật 01',h:'Đủ 3 sắc hương tinh tế',p:'Muse trong trẻo hằng ngày, Grace sang trọng đi làm và Desire (Bản Đặc Biệt) ngọt ấm hẹn hò.'},
         {sm:'Điểm nổi bật 02',h:'Đầu bi lăn 10ml không cồn',p:'Nhỏ gọn kín đáo như thỏi son, dịu nhẹ cho da nhạy cảm và dùng tiết kiệm 3–4 tháng.'},
         {sm:'Điểm nổi bật 03',h:'Lưu hương thanh lịch',p:'Công thức dịu nhẹ không nồng gắt, giữ sắc hương tinh tế và tự tin suốt cả ngày dài.'}
       ]
     },
     {
-      theme:'bloom',ten:'Kem dưỡng hồng Obaria Bloom',btn:'Xem tất cả Obaria Bloom →',link:'san-pham/kem-duong-hong-vung-kin/index.html',
+      theme:'bloom',ten:'Kem làm hồng vùng kín Obaria Bloom',btn:'Xem Kem làm hồng vùng kín Obaria Bloom →',link:'san-pham/kem-lam-hong-vung-kin/index.html',
       notes:[
-        {sm:'Điểm nổi bật 01',h:'Bản Thường & Bản Đặc Biệt',p:'Chọn Bloom Thường dịu ẩm hoặc Bloom Premium thêm hương hoa nhài SensFeel™ và Menthol mát lạnh.'},
+        {sm:'Điểm nổi bật 01',h:'Đủ 2 phiên bản chuyên biệt',p:'Bloom Thường hộp xanh dịu ẩm và Bloom Premium (Bản Đặc Biệt hộp hồng) thêm SensFeel™ & Menthol mát lạnh.'},
         {sm:'Điểm nổi bật 02',h:'Cơ chế 4 chốt bên trong',p:'Kết hợp Alpha-Arbutin, Vitamin B3, 5 chiết xuất thực vật và YogaBiotics™, không chứa corticoid.'},
         {sm:'Điểm nổi bật 03',h:'Trọn lộ trình 3 tháng',p:'Mỗi hũ 50g dùng khoảng 1 tháng, duy trì đều đặn 3 hũ giúp vùng da sáng mịn hồng hào bền bỉ.'}
       ]
     },
     {
-      theme:'taylong',ten:'Bộ sản phẩm tẩy lông Obaria',btn:'Xem Bộ sản phẩm tẩy lông →',link:'san-pham/kem-tay-long/index.html',
-      notes:[
-        {sm:'Điểm nổi bật 01',h:'Muối Canxi lành tính 99%',p:'Nhập khẩu trực tiếp từ hãng Bruno Bock (Đức), làm mềm sợi lông dày cứng chỉ sau 5–7 phút.'},
-        {sm:'Điểm nổi bật 02',h:'Chiết xuất thảo dược dịu mát',p:'Kết hợp Lô Hội, Trà Xanh và Cúc La Mã giúp làm dịu làn da, không gây đau rát hay mùi nồng hắc.'},
-        {sm:'Điểm nổi bật 03',h:'3 phiên bản riêng cho từng vùng',p:'Gồm Lô Hội cho vùng kín (nam và nữ), Trà Xanh cho vùng nách và Cúc La Mã cho da thường.'}
-      ]
-    },
-    {
-      theme:'miengdan',ten:'Miếng dán 6 vị thảo dược Obaria',btn:'Xem Miếng dán 6 vị thảo dược →',link:'san-pham/mieng-dan-dau-bung-kinh/index.html',
+      theme:'miengdan',ten:'Miếng dán đau bụng kinh Obaria',btn:'Xem Miếng dán đau bụng kinh Obaria →',link:'san-pham/mieng-dan-dau-bung-kinh/index.html',
       notes:[
         {sm:'Điểm nổi bật 01',h:'6 vị thảo dược Đông y',p:'Phối hợp theo 3 cặp Ấm – Thông – Đúng chỗ từ Quế, Gừng khô, Ngải cứu, Hương phụ, Ích mẫu và Ngưu tất.'},
         {sm:'Điểm nổi bật 02',h:'Hơi ấm dịu êm, không nóng gắt',p:'Cân bằng nóng và mát nhờ bạc hà, long não giúp vùng bụng dưới và thắt lưng ấm lên nhẹ nhàng.'},
         {sm:'Điểm nổi bật 03',h:'Mỏng nhẹ và kín đáo',p:'Mỗi hộp gồm 6 miếng chia trong 3 túi zip tiện mang đi làm, có thể cắt nhỏ theo vùng cần dán.'}
+      ]
+    },
+    {
+      theme:'taylong',ten:'Bộ sản phẩm tẩy lông Obaria',btn:'Xem Bộ sản phẩm tẩy lông Obaria →',link:'san-pham/bo-san-pham-tay-long/index.html',
+      notes:[
+        {sm:'Điểm nổi bật 01',h:'Muối Canxi lành tính 99%',p:'Nhập khẩu trực tiếp từ hãng Bruno Bock (Đức), làm mềm sợi lông dày cứng chỉ sau 5–7 phút.'},
+        {sm:'Điểm nổi bật 02',h:'Chiết xuất thảo dược dịu mát',p:'Kết hợp Lô Hội, Trà Xanh và Cúc La Mã giúp làm dịu làn da, không gây đau rát hay mùi nồng hắc.'},
+        {sm:'Điểm nổi bật 03',h:'Đủ 3 phiên bản cho từng vùng',p:'Gồm Kem tẩy lông vùng kín Lô Hội (Nam & Nữ), Kem tẩy lông Trà Xanh (nách) và Cúc La Mã (da thường).'}
       ]
     }
   ];
