@@ -106,7 +106,7 @@
       <div class="phai-duoi">
         <button type="button" class="nut-ic-tim" id="mo-tim-mb" aria-label="Mở ô tìm kiếm"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
         <a class="gio gio-duoi" href="../gio-hang/index.html" aria-label="Giỏ hàng"><svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.5-1.1L21.5 7H6"/></svg><b>0</b></a>
-        <button type="button" class="menu" id="mo-menu" aria-label="Mở menu"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <button type="button" class="menu" id="mo-menu" aria-label="Mở danh mục menu"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
       </div>
     </div>
   </div>
@@ -121,28 +121,66 @@
   </div>
 </header>
 
-<div class="ngan-menu" id="ngan-menu" aria-hidden="true">
+<div class="ngan-menu" id="ngan-menu" aria-hidden="true" role="dialog" aria-label="Menu điều hướng Obaria">
   <div class="bang-menu">
     <div class="dau-menu">
-      <img src="../anh/logo-hd.png" alt="Obaria" decoding="async">
-      <button class="dong" id="dong-menu" aria-label="Đóng menu"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <a href="../index.html" aria-label="Obaria Trang chủ"><img src="../anh/logo-hd.png" alt="Obaria" decoding="async"></a>
+      <button type="button" class="dong" id="dong-menu" aria-label="Đóng menu"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <div class="ds">
-      <a href="../index.html">Trang chủ</a>
-      <a href="../gioi-thieu/index.html">Giới thiệu &amp; Chuẩn Dược phẩm</a>
-      <a href="../san-pham/index.html" title="Danh mục đầy đủ 10 sản phẩm chính hãng Obaria">Tất cả 10 sản phẩm Obaria</a>
-      <a href="../san-pham/son-nuoc-hoa-vung-kin/index.html" title="Son nước hoa vùng kín Obaria" style="padding-left:20px;font-size:14px">↳ Son nước hoa vùng kín Obaria (4)</a>
-      <a href="../san-pham/kem-lam-hong-vung-kin/index.html" title="Kem làm hồng vùng kín Obaria Bloom" style="padding-left:20px;font-size:14px">↳ Kem làm hồng vùng kín Obaria Bloom (2)</a>
-      <a href="../san-pham/mieng-dan-dau-bung-kinh/index.html" title="Miếng dán đau bụng kinh Obaria" style="padding-left:20px;font-size:14px">↳ Miếng dán đau bụng kinh Obaria (1)</a>
-      <a href="../san-pham/bo-san-pham-tay-long/index.html" title="Bộ sản phẩm tẩy lông Obaria" style="padding-left:20px;font-size:14px">↳ Bộ sản phẩm tẩy lông Obaria (3)</a>
-      <a href="../blog/index.html">Tin tức, Blog &amp; 19 Bài báo</a>
-      <a href="../diem-ban/index.html">Hệ thống điểm bán chính hãng</a>
-      <a href="../faq-cau-hoi-thuong-gap/index.html">Hỏi đáp thường gặp</a>
-      <a href="../lien-he/index.html">Liên hệ tư vấn kín đáo</a>
-      <a href="../gio-hang/index.html">Giỏ hàng &amp; Đặt hàng</a>
-      <a href="../bao-cao-hang-gia/index.html">Kiểm tra &amp; Báo cáo hàng giả</a>
+
+    <div class="menu-body">
+      <div class="menu-sec-head">
+        <span>4 dòng sản phẩm Obaria</span>
+        <a href="../san-pham/index.html" title="Xem đầy đủ 10 sản phẩm Obaria">Xem đủ 10 SP →</a>
+      </div>
+      <div class="menu-sp-grid">
+        <a class="msp-card t-son" href="../san-pham/son-nuoc-hoa-vung-kin/index.html" title="Son nước hoa vùng kín Obaria">
+          <span class="msp-img"><img src="../anh/cat-desire.webp" alt="Son nước hoa vùng kín Obaria" decoding="async" loading="lazy"></span>
+          <b>Son nước hoa vùng kín</b>
+          <small>4 sản phẩm · 10ml</small>
+        </a>
+        <a class="msp-card t-bloom" href="../san-pham/kem-lam-hong-vung-kin/index.html" title="Kem làm hồng vùng kín Obaria Bloom">
+          <span class="msp-img"><img src="../anh/cat-bloom-prem.webp" alt="Kem làm hồng vùng kín Obaria Bloom" decoding="async" loading="lazy"></span>
+          <b>Kem làm hồng Bloom</b>
+          <small>2 phiên bản · 50g</small>
+        </a>
+        <a class="msp-card t-md" href="../san-pham/mieng-dan-dau-bung-kinh/index.html" title="Miếng dán đau bụng kinh Obaria">
+          <span class="msp-img"><img src="../anh/cat-miengdan.webp" alt="Miếng dán đau bụng kinh Obaria" decoding="async" loading="lazy"></span>
+          <b>Miếng dán đau bụng kinh</b>
+          <small>6 vị thảo dược</small>
+        </a>
+        <a class="msp-card t-tl" href="../san-pham/bo-san-pham-tay-long/index.html" title="Bộ sản phẩm tẩy lông Obaria">
+          <span class="msp-img"><img src="../anh/cat-lohoi.webp" alt="Bộ sản phẩm tẩy lông Obaria" decoding="async" loading="lazy"></span>
+          <b>Bộ sản phẩm tẩy lông</b>
+          <small>3 phiên bản · 50g</small>
+        </a>
+      </div>
+
+      <div class="menu-sec-head" style="margin-top:18px">
+        <span>Khám phá &amp; Hỗ trợ</span>
+      </div>
+      <nav class="ds" aria-label="Menu chính trên điện thoại">
+        <a href="../index.html"><span>Trang chủ</span><i aria-hidden="true">›</i></a>
+        <a href="../gioi-thieu/index.html"><span>Giới thiệu &amp; Chuẩn Dược phẩm</span><i aria-hidden="true">›</i></a>
+        <a href="../blog/index.html"><span>Tin tức, Blog &amp; 19 Bài báo</span><i aria-hidden="true">›</i></a>
+        <a href="../diem-ban/index.html"><span>Hệ thống điểm bán chính hãng</span><i aria-hidden="true">›</i></a>
+        <a href="../faq-cau-hoi-thuong-gap/index.html"><span>Hỏi đáp thường gặp</span><i aria-hidden="true">›</i></a>
+        <a href="../bao-cao-hang-gia/index.html"><span>Kiểm tra &amp; Báo cáo hàng giả</span><i aria-hidden="true">›</i></a>
+        <a href="../gio-hang/index.html"><span>Giỏ hàng &amp; Đặt hàng</span><i aria-hidden="true">›</i></a>
+        <a href="../lien-he/index.html"><span>Liên hệ tư vấn kín đáo</span><i aria-hidden="true">›</i></a>
+      </nav>
     </div>
-    <a class="hotline-menu-mb" href="tel:0886086515">Hotline tư vấn: 0886.086.515</a>
+
+    <div class="menu-foot">
+      <div class="menu-foot-acts">
+        <a class="mf-mess" href="https://m.me/obariavietnam" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2C6.48 2 2 6.14 2 11.26c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.39 2.88.39 5.52 0 10-4.14 10-9.26S17.52 2 12 2zm1 12.46l-2.55-2.72-4.97 2.72 5.47-5.8 2.61 2.72 4.91-2.72-5.47 5.8z"/></svg>
+          <span>Chat Messenger</span>
+        </a>
+        <a class="mf-hot" href="tel:0886086515">0886.086.515</a>
+      </div>
+      <div class="menu-foot-note">Freeship toàn quốc · Đóng gói che tên sản phẩm</div>
+    </div>
   </div>
 </div>
 
@@ -231,7 +269,7 @@
   <a class="nut-mess" href="https://m.me/obariavietnam" target="_blank" rel="noopener" title="Chat Messenger tư vấn kín đáo cùng Obaria" aria-label="Chat Messenger Obaria">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2C6.48 2 2 6.14 2 11.26c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.87.39 2.88.39 5.52 0 10-4.14 10-9.26S17.52 2 12 2zm1 12.46l-2.55-2.72-4.97 2.72 5.47-5.8 2.61 2.72 4.91-2.72-5.47 5.8z"/></svg>
   </a>
-  <a class="hot" href="tel:0886086515" title="Gọi Hotline Obaria 0886.086.515">Hotline 0886.086.515</a>
+  <a class="hot" href="tel:0886086515" title="Gọi Hotline Obaria 0886.086.515"><span class="hot-lbl">Hotline </span>0886.086.515</a>
 </div>
 <script defer src="../assets/app.js"></script>
 </body>

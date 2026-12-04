@@ -131,10 +131,12 @@
   const moBtn=document.getElementById('mo-menu');
   const dongBtn=document.getElementById('dong-menu');
   if(ngan&&moBtn){
-    moBtn.addEventListener('click',()=>{ngan.classList.add('mo-ra');ngan.setAttribute('aria-hidden','false')});
-    const dong=()=>{ngan.classList.remove('mo-ra');ngan.setAttribute('aria-hidden','true')};
+    const mo=()=>{ngan.classList.add('mo-ra');ngan.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden'};
+    const dong=()=>{ngan.classList.remove('mo-ra');ngan.setAttribute('aria-hidden','true');document.documentElement.style.overflow=''};
+    moBtn.addEventListener('click',mo);
     if(dongBtn)dongBtn.addEventListener('click',dong);
-    ngan.addEventListener('click',e=>{if(e.target===ngan||e.target.tagName==='A')dong()});
+    ngan.addEventListener('click',e=>{if(e.target===ngan||e.target.closest('a'))dong()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ngan.classList.contains('mo-ra'))dong()});
   }
 
   const DANH_MUC_TIM=[
@@ -410,6 +412,41 @@
     };
     cSon.querySelectorAll('.son-tab, .son-bottle').forEach(btn=>btn.addEventListener('click',()=>chonMui(btn.dataset.mui)));
 
+    /* Vuốt ngang mượt trực tiếp trên bệ 3 thỏi Son + nút mũi tên < > */
+    const MUI_ORD=['grace','muse','desire'];
+    const stepMui=dir=>{
+      const curK=cSon.getAttribute('data-mui')||'muse';
+      const idx=MUI_ORD.indexOf(curK);
+      const nextK=MUI_ORD[(idx+dir+MUI_ORD.length)%MUI_ORD.length];
+      chonMui(nextK);
+    };
+    const sonPrev=document.getElementById('son-prev'), sonNext=document.getElementById('son-next');
+    if(sonPrev)sonPrev.addEventListener('click',()=>stepMui(-1));
+    if(sonNext)sonNext.addEventListener('click',()=>stepMui(1));
+    const sonStage=document.getElementById('son-swipe-stage'), sonBo3=document.getElementById('son-bo3');
+    if(sonStage){
+      let sx=0,sy=0,st=0,dragged=false;
+      sonStage.addEventListener('touchstart',e=>{
+        if(e.touches.length!==1)return;
+        sx=e.touches[0].clientX; sy=e.touches[0].clientY; st=Date.now(); dragged=false;
+      },{passive:true});
+      sonStage.addEventListener('touchmove',e=>{
+        if(e.touches.length!==1)return;
+        const dx=e.touches[0].clientX-sx, dy=e.touches[0].clientY-sy;
+        if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>10){
+          dragged=true;
+          if(sonBo3)sonBo3.style.transform=`translateX(${(dx*.22).toFixed(1)}px) rotate(${(dx*.02).toFixed(1)}deg)`;
+        }
+      },{passive:true});
+      sonStage.addEventListener('touchend',e=>{
+        if(sonBo3)sonBo3.style.transform='';
+        if(!dragged)return;
+        const dx=e.changedTouches[0].clientX-sx;
+        const vel=Math.abs(dx)/Math.max(1,Date.now()-st);
+        if(Math.abs(dx)>32||vel>.28){stepMui(dx<0?1:-1)}
+      },{passive:true});
+    }
+
     /* Canvas hiệu ứng nền riêng cho từng mùi hương (Muse: Trái tim · Grace: Bling Bling vàng · Desire: X·O & Nụ hôn) */
     const sCv=document.getElementById('son-fx-canvas');
     if(sCv&&!it){
@@ -597,6 +634,15 @@
       const cta=document.getElementById('bloom-cta');if(cta){cta.href=d.link;cta.textContent=d.cta}
     };
     cBloom.querySelectorAll('.bloom-jar, .bloom-tab').forEach(btn=>btn.addEventListener('click',()=>chonBloom(btn.dataset.ban)));
+    const blSwipe=cBloom.querySelector('.bloom-khung-anh');
+    if(blSwipe){
+      let bx=0;
+      blSwipe.addEventListener('touchstart',e=>{bx=e.touches[0].clientX},{passive:true});
+      blSwipe.addEventListener('touchend',e=>{
+        const dx=e.changedTouches[0].clientX-bx;
+        if(Math.abs(dx)>38){chonBloom(cBloom.getAttribute('data-ban')==='premium'?'thuong':'premium')}
+      },{passive:true});
+    }
     const chotBox=document.getElementById('chot-detail');
     cBloom.querySelectorAll('.chot-btn').forEach(btn=>btn.addEventListener('click',()=>{
       const d=CHOT[btn.dataset.chot];if(!d||!chotBox)return;
@@ -662,6 +708,19 @@
       const cta=document.getElementById('tl-cta');cta.href=d.link;cta.textContent=d.cta;
     };
     cTL.querySelectorAll('.tl-tab, .tl-mini').forEach(btn=>btn.addEventListener('click',()=>chonVung(btn.dataset.vung)));
+    const tlSwipe=cTL.querySelector('.tl-anh-nen');
+    const TL_ORD=['nach','vungkin','dathuong'];
+    if(tlSwipe){
+      let tx=0;
+      tlSwipe.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+      tlSwipe.addEventListener('touchend',e=>{
+        const dx=e.changedTouches[0].clientX-tx;
+        if(Math.abs(dx)>38){
+          const i=TL_ORD.indexOf(cTL.getAttribute('data-vung')||'vungkin');
+          chonVung(TL_ORD[(i+(dx<0?1:-1)+TL_ORD.length)%TL_ORD.length]);
+        }
+      },{passive:true});
+    }
   }
 
   /* CONCEPT 04: HƠI ẤM 6 VỊ THẢO DƯỢC ĐÔNG Y — CHUYỂN 3 CẶP ẤM · THÔNG · ĐÚNG CHỖ */
@@ -959,14 +1018,37 @@
       ]
     }
   ];
-  let curVong=-1, vongClickLock=0;
-  const setVongStage=idx=>{
-    if(!vongSec||idx===curVong)return;
-    curVong=idx;
-    const d=DM_DONG[idx];if(!d)return;
+  let curVong=-1, vongClickLock=0, dialDeg=0;
+  const vongOrb=document.getElementById('vong-orb');
+  const vongDial=document.getElementById('vong-dial');
+  const setVongStage=(idx,dir=0)=>{
+    if(!vongSec)return;
+    const norm=(idx%4+4)%4;
+    if(norm===curVong)return;
+    const prev=curVong;
+    curVong=norm;
+    const d=DM_DONG[norm];if(!d)return;
     vongSec.setAttribute('data-theme',d.theme);
-    spGiua.forEach((img,i)=>img.classList.toggle('dang',i===idx));
-    vongTabs.forEach((b,i)=>{const on=i===idx;b.classList.toggle('dang',on);b.setAttribute('aria-selected',String(on))});
+    /* Xoay vòng la bàn vàng mượt theo chiều xoay */
+    if(vongDial){
+      if(dir!==0){dialDeg+=dir*90}
+      else if(prev>=0){
+        let diff=norm-prev;
+        if(diff>2)diff-=4; if(diff<-2)diff+=4;
+        dialDeg+=diff*90;
+      }else{dialDeg=norm*90}
+      vongDial.style.transform=`rotate(${dialDeg}deg)`;
+    }
+    spGiua.forEach((grp,i)=>{
+      const on=i===norm;
+      grp.classList.remove('spin-in-l','spin-in-r');
+      grp.classList.toggle('dang',on);
+      if(on&&prev>=0){
+        void grp.offsetWidth;
+        grp.classList.add(dir<0||(dir===0&&norm<prev)?'spin-in-r':'spin-in-l');
+      }
+    });
+    vongTabs.forEach((b,i)=>{const on=i===norm;b.classList.toggle('dang',on);b.setAttribute('aria-selected',String(on))});
     if(spGiuaWrap)spGiuaWrap.href=d.link;
     if(vTen)vTen.textContent=d.ten;
     if(vLink){vLink.href=d.link;vLink.textContent=d.btn}
@@ -978,6 +1060,51 @@
   };
   if(vongSec){
     setVongStage(0);
+    const spinVong=dir=>{
+      vongClickLock=Date.now()+900;
+      setVongStage(curVong+dir,dir);
+    };
+    const vPrev=document.getElementById('vong-prev'), vNext=document.getElementById('vong-next');
+    if(vPrev)vPrev.addEventListener('click',()=>spinVong(-1));
+    if(vNext)vNext.addEventListener('click',()=>spinVong(1));
+
+    /* Vuốt/Kéo xoay trực tiếp trên Vòng tròn pha lê (cả cảm ứng điện thoại lẫn chuột máy tính!) */
+    if(vongOrb){
+      let ox=0,oy=0,ot=0,dragging=false,moved=false;
+      const startDrag=(x,y)=>{ox=x;oy=y;ot=Date.now();dragging=true;moved=false;if(vongDial)vongDial.classList.add('dragging')};
+      const moveDrag=(x,y)=>{
+        if(!dragging)return;
+        const dx=x-ox, dy=y-oy;
+        if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>8){
+          moved=true;
+          const liveDeg=dialDeg+(dx*.35);
+          if(vongDial)vongDial.style.transform=`rotate(${liveDeg.toFixed(1)}deg)`;
+          if(spGiuaWrap)spGiuaWrap.style.transform=`translate(-50%,-50%) rotateY(${Math.max(-28,Math.min(28,dx*.18)).toFixed(1)}deg)`;
+        }
+      };
+      const endDrag=x=>{
+        if(!dragging)return;
+        dragging=false;
+        if(vongDial)vongDial.classList.remove('dragging');
+        if(spGiuaWrap)spGiuaWrap.style.transform='';
+        const dx=x-ox;
+        const vel=Math.abs(dx)/Math.max(1,Date.now()-ot);
+        if(moved&&(Math.abs(dx)>28||vel>.25)){
+          spinVong(dx<0?1:-1);
+        }else if(vongDial){
+          vongDial.style.transform=`rotate(${dialDeg}deg)`;
+        }
+      };
+      vongOrb.addEventListener('touchstart',e=>{if(e.touches.length===1)startDrag(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+      vongOrb.addEventListener('touchmove',e=>{if(e.touches.length===1)moveDrag(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+      vongOrb.addEventListener('touchend',e=>{endDrag(e.changedTouches[0].clientX)},{passive:true});
+      vongOrb.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){startDrag(e.clientX,e.clientY)}});
+      addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&dragging)moveDrag(e.clientX,e.clientY)});
+      addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&dragging)endDrag(e.clientX)});
+      /* Chặn click mở link nhầm khi người dùng đang kéo xoay vòng tròn */
+      if(spGiuaWrap)spGiuaWrap.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}});
+    }
+
     vongTabs.forEach(b=>b.addEventListener('click',()=>{
       const idx=+b.dataset.vidx||0;
       vongClickLock=Date.now()+850;
@@ -1300,7 +1427,7 @@
       }
     };
     document.addEventListener('click',e=>{
-      const trg=e.target.closest('.hs-tab,.son-tab,.son-bottle,.bloom-jar,.bloom-tab,.tl-mini,.tl-tab,.cap-tab,.vong-tab,.ocat-tab,.chot-btn,[data-opd],[data-add]');
+      const trg=e.target.closest('.hs-tab,.son-tab,.son-bottle,.stage-arrow,.bloom-jar,.bloom-tab,.tl-mini,.tl-tab,.cap-tab,.vong-tab,.vong-spin-btn,.ocat-tab,.chot-btn,[data-opd],[data-add]');
       if(!trg)return;
       const r=trg.getBoundingClientRect();
       const cx=e.clientX||r.left+r.width/2, cy=e.clientY||r.top+r.height/2;
