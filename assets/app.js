@@ -339,9 +339,9 @@
       },
       grace:{
         mood:'GRACE · THANH LỊCH · ĐI LÀM GẶP KHÁCH',
-        ten:'Obaria Grace — Thanh lịch, trưởng thành, sang nhẹ',
-        mota:'Phù hợp nhất khi đi làm, gặp khách hàng hay đi tiệc cần sự chỉn chu. Hương hoa cam tinh khiết hòa cùng hoa nhài, quả óc chó dịu dàng — sang nhẹ và kín đáo ở cự ly gần.',
-        key:'✦ YogaBiotics™ (Hàn Quốc) · Thanh lịch, trưởng thành, sang nhẹ đầy khí chất',
+        ten:'Obaria Grace — Thanh lịch, trưởng thành, sang trọng',
+        mota:'Phù hợp nhất khi đi làm, gặp khách hàng hay đi tiệc cần sự chỉn chu. Hương hoa cam tinh khiết hòa cùng hoa nhài, quả óc chó dịu dàng — sang trọng và kín đáo ở cự ly gần.',
+        key:'✦ YogaBiotics™ (Hàn Quốc) · Thanh lịch, trưởng thành, sang trọng đầy khí chất',
         t1:'Hoa cam (sạch sẽ, tinh khiết)',
         t2:'Hoa nhài, quả óc chó (mềm mại, ngọt dịu)',
         t3:'Hoắc hương, đậu tonka, diên vĩ, benzoin (dịu dàng, chỉn chu)',
@@ -377,11 +377,12 @@
     cSon.querySelectorAll('.son-tab, .son-bottle').forEach(btn=>btn.addEventListener('click',()=>chonMui(btn.dataset.mui)));
   }
 
-  /* CONCEPT 02: KEM DƯỠNG HỒNG OBARIA BLOOM — HIỆN ĐỦ 2 PHIÊN BẢN THƯỜNG & PREMIUM */
+  /* CONCEPT 02: KEM DƯỠNG HỒNG OBARIA BLOOM — 2 ẢNH NGƯỜI MẪU RIÊNG + 4 CHỐT TƯƠNG TÁC */
   const cBloom=document.getElementById('world-bloom');
   if(cBloom){
     const BL={
       thuong:{
+        badge:'✦ Bloom Thường · Dịu ẩm tự nhiên',
         ten:'Obaria Bloom Thường (50g)',
         so:'Hộp xanh · Dịu ẩm, sáng mịn và hồng dịu dàng mỗi ngày',
         note:'<b>Bản thường — Đẹp dịu dàng mỗi ngày:</b> Ưu tiên dưỡng ẩm, làm mềm và chăm da trọn bộ 4 chốt mỗi ngày tại nhà, kín đáo — không ai cần biết.',
@@ -389,6 +390,7 @@
         cta:'Xem chi tiết Bloom Thường'
       },
       premium:{
+        badge:'✦ Bloom Premium · SensFeel™ & Menthol mát lạnh',
         ten:'Obaria Bloom Premium (50g)',
         so:'Hộp hồng · Thêm hương hoa nhài SensFeel™ & Menthol mát lạnh',
         note:'<b>Bản đặc biệt — Không chỉ dưỡng hồng, mà còn là trải nghiệm quyến rũ:</b> Giữ trọn nền 4 chốt của Bloom, bổ sung <b>SensFeel™ for Her (Tây Ban Nha)</b> sắc hương nữ tính và <b>Menthol</b> mát lạnh tức thì.',
@@ -396,10 +398,17 @@
         cta:'Xem chi tiết Bloom Premium'
       }
     };
+    const CHOT={
+      '1':{h:'5 chiết xuất thực vật chống oxy hóa',p:'Việt quất đỏ, vỏ quýt Ôn Châu, hắc mai biển, hạt vải và lá xoài góp phần bảo vệ bề mặt da khỏi tác nhân gây sạm xỉn mỗi ngày.'},
+      '2':{h:'Alpha-Arbutin · Khóa công tắc tạo sạm',p:'Hỗ trợ làm đều tông màu da vùng bikini một cách dịu nhẹ, hướng tới vẻ hồng hào tự nhiên mà không chứa hydroquinone hay corticoid.'},
+      '3':{h:'Niacinamide (Vitamin B3) · Chặn xe chở màu',p:'Hỗ trợ giảm sự phân bố sắc tố lên bề mặt, đồng thời củng cố hàng rào ẩm để làn da nhạy cảm luôn mịn màng, êm dịu.'},
+      '4':{h:'YogaBiotics™ & Mật ong lên men · Đẩy băng chuyền',p:'Hỗ trợ làm mới bề mặt da dịu nhẹ kết hợp Panthenol (B5) dưỡng ẩm sâu, giúp vùng da chăm sóc sáng khỏe bền bỉ sau mỗi tuần.'}
+    };
     cBloom.querySelectorAll('.bloom-jar').forEach(btn=>btn.addEventListener('click',()=>{
       const k=btn.dataset.ban, d=BL[k];if(!d)return;
       cBloom.setAttribute('data-ban',k);
       cBloom.querySelectorAll('.bloom-jar').forEach(x=>{const on=x.dataset.ban===k;x.classList.toggle('dang',on);x.setAttribute('aria-selected',String(on))});
+      const bEl=document.getElementById('bloom-live-badge');if(bEl)bEl.textContent=d.badge;
       document.getElementById('bloom-hu-ten').textContent=d.ten;
       document.getElementById('bloom-so').textContent=d.so;
       document.getElementById('bloom-prem-note').innerHTML=d.note;
@@ -409,6 +418,13 @@
         cta2.href=k==='premium'?'san-pham/kem-duong-hong-vung-kin-obaria-bloom/index.html':'san-pham/kem-duong-hong-vung-kin-obaria-bloom-premium/index.html';
         cta2.textContent=k==='premium'?'Xem chi tiết Bloom Thường':'Xem chi tiết Bloom Premium';
       }
+    }));
+    const chotBox=document.getElementById('chot-detail');
+    cBloom.querySelectorAll('.chot-btn').forEach(btn=>btn.addEventListener('click',()=>{
+      const d=CHOT[btn.dataset.chot];if(!d||!chotBox)return;
+      cBloom.querySelectorAll('.chot-btn').forEach(x=>{const on=x===btn;x.classList.toggle('dang',on);x.setAttribute('aria-selected',String(on))});
+      chotBox.innerHTML=`<h4>${d.h}</h4><p>${d.p}</p>`;
+      chotBox.style.animation='none';void chotBox.offsetWidth;chotBox.style.animation='';
     }));
   }
 
