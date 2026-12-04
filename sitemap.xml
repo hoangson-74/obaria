@@ -1,43 +1,222 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://obaria.com/</loc><lastmod>2026-12-04</lastmod><priority>1.0</priority></url>
-  <url><loc>https://obaria.com/san-pham/</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
-  <url><loc>https://obaria.com/blog/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
-  <url><loc>https://obaria.com/kien-thuc/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
-  <url><loc>https://obaria.com/tin-tuc/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/gioi-thieu/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
-  <url><loc>https://obaria.com/diem-ban/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
-  <url><loc>https://obaria.com/bao-cao-hang-gia/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/faq-cau-hoi-thuong-gap/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/lien-he/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/chinh-sach-mua-hang/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/chinh-sach-giao-hang-thanh-toan/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/chinh-sach-doi-tra/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/chinh-sach-bao-mat/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/chinh-sach-dieu-khoan/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/chinh-sach-cookie/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/nguoi-chiu-trach-nhiem/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/khieu-nai-chat-luong-dich-vu/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/thong-bao-noi-dung-khong-chinh-xac/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/quy-dinh-quy-tac-duyet-binh-luan-danh-gia-va-hoi-dap/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/san-pham/son-nuoc-hoa-vung-kin-obaria-muse/</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
-  <url><loc>https://obaria.com/san-pham/kem-duong-hong-vung-kin-obaria-bloom/</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
-  <url><loc>https://obaria.com/san-pham/kem-tay-long-lo-hoi/</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
-  <url><loc>https://obaria.com/san-pham/mieng-dan-dau-bung-kinh-thao-duoc-obaria/</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
-  <url><loc>https://obaria.com/san-pham/son-nuoc-hoa-vung-kin-obaria-grace/</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
-  <url><loc>https://obaria.com/san-pham/son-nuoc-hoa-vung-kin-obaria-desire/</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
-  <url><loc>https://obaria.com/san-pham/kem-duong-hong-vung-kin-obaria-bloom-premium/</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
-  <url><loc>https://obaria.com/san-pham/kem-tay-long-tra-xanh-obaria/</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
-  <url><loc>https://obaria.com/san-pham/kem-tay-long-cuc-la-ma-obaria-giup-loai-bo-long-duong-am-va-lam-diu-da/</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
-  <url><loc>https://obaria.com/san-pham/combo-3-combo-son-nuoc-hoa-vung-kin-obaria/</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
-  <url><loc>https://obaria.com/san-pham/3-phan-loai-3-son-nuoc-hoa-vung-kin-obaria/</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
-  <url><loc>https://obaria.com/huong-dan-su-dung-nuoc-hoa-vung-kin-dung-cach-de-thom-lau-ma-van-an-toan/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/co-nen-dung-nuoc-hoa-vung-kin-khi-dang-trong-ky-kinh-nguyet/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/nhung-tieu-chi-chon-nuoc-hoa-vung-kin-an-toan-cho-da-nhay-cam/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/5-sai-lam-khien-vung-kin-de-co-mui-du-ve-sinh-thuong-xuyen/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/bi-quyet-giu-huong-thom-co-the-suot-24h-cho-phu-nu-hien-dai/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/nuoc-hoa-vung-kin-co-nen-su-dung-moi-ngay-khong/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/phu-nu-sau-sinh-co-nen-su-dung-nuoc-hoa-vung-kin/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/tai-sao-vung-kin-bong-co-mui-kho-chiu-nguyen-nhan-thuong-gap-va-cach-xu-ly/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://obaria.com/obaria-vinh-du-lot-top-10-thuong-hieu-tin-dung-hang-dau-viet-nam-2026/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://obaria.com/</loc><lastmod>2026-12-05</lastmod><priority>1.0</priority></url>
+  <url><loc>https://obaria.com/san-pham/</loc><lastmod>2026-12-05</lastmod><priority>0.95</priority></url>
+  <url>
+    <loc>https://obaria.com/san-pham/son-nuoc-hoa-vung-kin/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.95</priority>
+    <image:image><image:loc>https://obaria.com/anh/concept-son.jpg</image:loc><image:title>Son nước hoa vùng kín Obaria 10ml không cồn</image:title><image:caption>Trọn bộ 3 sắc hương không cồn (Bộ 3 đủ mood · Desire · Muse · Grace) thiết kế đầu bi lăn 10ml kín đáo, lưu hương dịu nhẹ suốt ngày dài.</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/san-pham/kem-duong-hong-vung-kin/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.95</priority>
+    <image:image><image:loc>https://obaria.com/anh/bloom-mau-premium.jpg</image:loc><image:title>Kem dưỡng hồng vùng kín Obaria Bloom 50g</image:title><image:caption>Hai phiên bản chuyên biệt: Bản Đặc Biệt Bloom Premium (SensFeel™ for Her &amp; Menthol mát lạnh) và Bloom Bản Thường dịu ẩm theo lộ trình 3 tháng.</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/san-pham/mieng-dan-dau-bung-kinh/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.95</priority>
+    <image:image><image:loc>https://obaria.com/anh/concept-mieng-dan.jpg</image:loc><image:title>Miếng dán đau bụng kinh 6 vị thảo dược Đông y Obaria</image:title><image:caption>Cao dán 6 vị thảo dược phối 3 cặp Ấm – Thông – Đúng chỗ (Thiết bị y tế Loại A), làm ấm bụng êm dịu và hỗ trợ giảm đau bụng kinh kín đáo.</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/san-pham/kem-tay-long/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.95</priority>
+    <image:image><image:loc>https://obaria.com/anh/concept-tay-long.jpg</image:loc><image:title>Bộ sản phẩm tẩy lông Obaria 50g — Lô Hội, Trà Xanh &amp; Cúc La Mã</image:title><image:caption>Ứng dụng Muối Canxi lành tính tinh khiết 99% nhập khẩu từ Đức và thảo dược dịu mát, sạch gọn sau 5–7 phút cho từng vùng da.</image:caption></image:image>
+  </url>
+  <url><loc>https://obaria.com/blog/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://obaria.com/kien-thuc/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://obaria.com/tin-tuc/</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://obaria.com/gioi-thieu/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://obaria.com/diem-ban/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://obaria.com/bao-cao-hang-gia/</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://obaria.com/faq-cau-hoi-thuong-gap/</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://obaria.com/lien-he/</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://obaria.com/chinh-sach-mua-hang/</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://obaria.com/chinh-sach-giao-hang-thanh-toan/</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://obaria.com/chinh-sach-doi-tra/</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://obaria.com/chinh-sach-bao-mat/</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://obaria.com/chinh-sach-dieu-khoan/</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://obaria.com/chinh-sach-cookie/</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://obaria.com/nguoi-chiu-trach-nhiem/</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://obaria.com/khieu-nai-chat-luong-dich-vu/</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://obaria.com/thong-bao-noi-dung-khong-chinh-xac/</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://obaria.com/quy-dinh-quy-tac-duyet-binh-luan-danh-gia-va-hoi-dap/</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url>
+    <loc>https://obaria.com/san-pham/combo-3-combo-son-nuoc-hoa-vung-kin-obaria/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://obaria.com/anh/concept-son.jpg</image:loc><image:title>Trọn bộ 3 thỏi Son nước hoa vùng kín Obaria 10ml (Muse, Grace, Desire)</image:title><image:caption>Trọn bộ 3 thỏi Son nước hoa vùng kín Obaria 10ml (Muse, Grace, Desire)</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/tay-ba-chai.jpg</image:loc><image:title>Thiết kế nhỏ gọn như thỏi son cầm tay của Bộ 3 Son nước hoa Obaria</image:title><image:caption>Thiết kế nhỏ gọn như thỏi son cầm tay của Bộ 3 Son nước hoa Obaria</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/decor-muse-3.jpg</image:loc><image:title>Bộ 3 sắc hương Obaria không cồn sang trọng dành cho phái đẹp</image:title><image:caption>Bộ 3 sắc hương Obaria không cồn sang trọng dành cho phái đẹp</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/mau-ba-chai.jpg</image:loc><image:title>Người mẫu cùng trọn bộ 3 mùi hương Obaria Muse, Grace và Desire</image:title><image:caption>Người mẫu cùng trọn bộ 3 mùi hương Obaria Muse, Grace và Desire</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/mau-ngang.jpg</image:loc><image:title>Trải nghiệm tinh tế cùng Bộ 3 Son nước hoa vùng kín Obaria chính hãng</image:title><image:caption>Trải nghiệm tinh tế cùng Bộ 3 Son nước hoa vùng kín Obaria chính hãng</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/hero-mau-son.jpg</image:loc><image:title>Ba phiên bản hương thơm kín đáo của Obaria đầu bi lăn 10ml</image:title><image:caption>Ba phiên bản hương thơm kín đáo của Obaria đầu bi lăn 10ml</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/san-pham/son-nuoc-hoa-vung-kin-obaria-desire/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://obaria.com/anh/cat-desire.webp</image:loc><image:title>Thỏi Son nước hoa vùng kín Obaria Desire 10ml đỏ rượu vang</image:title><image:caption>Thỏi Son nước hoa vùng kín Obaria Desire 10ml đỏ rượu vang</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/hoa-desire.jpg</image:loc><image:title>Son nước hoa Obaria Desire ngọt ấm cùng sắc hoa hồng quyến rũ</image:title><image:caption>Son nước hoa Obaria Desire ngọt ấm cùng sắc hoa hồng quyến rũ</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/decor-desire.jpg</image:loc><image:title>Cận cảnh thiết kế đầu bi lăn 10ml sang trọng của Obaria Desire</image:title><image:caption>Cận cảnh thiết kế đầu bi lăn 10ml sang trọng của Obaria Desire</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/decor-desire-2.jpg</image:loc><image:title>Obaria Desire phiên bản đặc biệt dành cho buổi hẹn hò riêng tư</image:title><image:caption>Obaria Desire phiên bản đặc biệt dành cho buổi hẹn hò riêng tư</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/desire.jpg</image:loc><image:title>Bao bì chính hãng Son nước hoa vùng kín Obaria Desire 10ml</image:title><image:caption>Bao bì chính hãng Son nước hoa vùng kín Obaria Desire 10ml</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/concept-son.jpg</image:loc><image:title>Obaria Desire trong bộ sưu tập 3 sắc hương cao cấp Obaria</image:title><image:caption>Obaria Desire trong bộ sưu tập 3 sắc hương cao cấp Obaria</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/san-pham/son-nuoc-hoa-vung-kin-obaria-muse/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://obaria.com/anh/cat-muse.webp</image:loc><image:title>Thỏi Son nước hoa vùng kín Obaria Muse 10ml màu hồng phấn</image:title><image:caption>Thỏi Son nước hoa vùng kín Obaria Muse 10ml màu hồng phấn</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/decor-muse.jpg</image:loc><image:title>Son nước hoa Obaria Muse hương lê và hoa hồng trong trẻo hằng ngày</image:title><image:caption>Son nước hoa Obaria Muse hương lê và hoa hồng trong trẻo hằng ngày</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/tay-muse.jpg</image:loc><image:title>Thiết kế thỏi son nhỏ gọn kín đáo trên tay của Obaria Muse 10ml</image:title><image:caption>Thiết kế thỏi son nhỏ gọn kín đáo trên tay của Obaria Muse 10ml</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/muse.jpg</image:loc><image:title>Bao bì chính hãng Son nước hoa vùng kín Obaria Muse 10ml</image:title><image:caption>Bao bì chính hãng Son nước hoa vùng kín Obaria Muse 10ml</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/mat-muse.jpg</image:loc><image:title>Cảm giác tươi mới, trong trẻo và tự tin mỗi ngày cùng Obaria Muse</image:title><image:caption>Cảm giác tươi mới, trong trẻo và tự tin mỗi ngày cùng Obaria Muse</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/mau-ba-chai.jpg</image:loc><image:title>So sánh kích thước và sắc hương của Obaria Muse, Grace và Desire</image:title><image:caption>So sánh kích thước và sắc hương của Obaria Muse, Grace và Desire</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/san-pham/son-nuoc-hoa-vung-kin-obaria-grace/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://obaria.com/anh/cat-grace.webp</image:loc><image:title>Thỏi Son nước hoa vùng kín Obaria Grace 10ml sắc vàng đồng sang trọng</image:title><image:caption>Thỏi Son nước hoa vùng kín Obaria Grace 10ml sắc vàng đồng sang trọng</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/decor-grace.jpg</image:loc><image:title>Son nước hoa Obaria Grace hương hoa cam và hoa nhài thanh lịch</image:title><image:caption>Son nước hoa Obaria Grace hương hoa cam và hoa nhài thanh lịch</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/decor-grace-2.jpg</image:loc><image:title>Phong thái chỉn chu, sang trọng cùng Obaria Grace 10ml không cồn</image:title><image:caption>Phong thái chỉn chu, sang trọng cùng Obaria Grace 10ml không cồn</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/grace.jpg</image:loc><image:title>Bao bì chính hãng Son nước hoa vùng kín Obaria Grace 10ml</image:title><image:caption>Bao bì chính hãng Son nước hoa vùng kín Obaria Grace 10ml</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/tay-ba-chai.jpg</image:loc><image:title>Obaria Grace thiết kế thỏi son cầm tay tiện mang đi làm, dự tiệc</image:title><image:caption>Obaria Grace thiết kế thỏi son cầm tay tiện mang đi làm, dự tiệc</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/concept-son.jpg</image:loc><image:title>Obaria Grace trong bộ 3 sắc hương cao cấp của Obaria</image:title><image:caption>Obaria Grace trong bộ 3 sắc hương cao cấp của Obaria</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/san-pham/kem-duong-hong-vung-kin-obaria-bloom-premium/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://obaria.com/anh/bloom-mau-premium.jpg</image:loc><image:title>Người mẫu cùng Kem dưỡng hồng Obaria Bloom Premium hộp hồng 50g</image:title><image:caption>Người mẫu cùng Kem dưỡng hồng Obaria Bloom Premium hộp hồng 50g</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/cat-bloom-prem.webp</image:loc><image:title>Hũ và hộp hồng Bản Đặc Biệt Kem dưỡng hồng Obaria Bloom Premium 50g</image:title><image:caption>Hũ và hộp hồng Bản Đặc Biệt Kem dưỡng hồng Obaria Bloom Premium 50g</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/bloom-prem-bo.jpg</image:loc><image:title>Bộ sản phẩm Kem dưỡng hồng Obaria Bloom Premium 50g chính hãng</image:title><image:caption>Bộ sản phẩm Kem dưỡng hồng Obaria Bloom Premium 50g chính hãng</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/bloom-prem-mo.jpg</image:loc><image:title>Chất kem mịn mượt thấm nhanh của Obaria Bloom Premium</image:title><image:caption>Chất kem mịn mượt thấm nhanh của Obaria Bloom Premium</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/bloom-3-hu.jpg</image:loc><image:title>Combo 3 hũ Obaria Bloom Premium trọn lộ trình khuyên dùng 3 tháng</image:title><image:caption>Combo 3 hũ Obaria Bloom Premium trọn lộ trình khuyên dùng 3 tháng</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/decor-bloom-2.jpg</image:loc><image:title>Cảm giác mát lạnh Menthol và sắc hương SensFeel™ của Bloom Premium</image:title><image:caption>Cảm giác mát lạnh Menthol và sắc hương SensFeel™ của Bloom Premium</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/san-pham/kem-duong-hong-vung-kin-obaria-bloom/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://obaria.com/anh/bloom-mau-thuong.jpg</image:loc><image:title>Người mẫu cùng Kem dưỡng hồng Obaria Bloom Bản Thường hộp xanh 50g</image:title><image:caption>Người mẫu cùng Kem dưỡng hồng Obaria Bloom Bản Thường hộp xanh 50g</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/cat-bloom-single.webp</image:loc><image:title>Hũ và hộp xanh Kem dưỡng hồng vùng kín Obaria Bloom 50g chính hãng</image:title><image:caption>Hũ và hộp xanh Kem dưỡng hồng vùng kín Obaria Bloom 50g chính hãng</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/bloom-bo-xanh.jpg</image:loc><image:title>Cận cảnh hũ kem dưỡng ẩm dịu nhẹ Obaria Bloom 50g</image:title><image:caption>Cận cảnh hũ kem dưỡng ẩm dịu nhẹ Obaria Bloom 50g</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/bloom-set-xanh.jpg</image:loc><image:title>Bộ sản phẩm Kem dưỡng hồng Obaria Bloom Bản Thường hộp xanh</image:title><image:caption>Bộ sản phẩm Kem dưỡng hồng Obaria Bloom Bản Thường hộp xanh</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/decor-bloom-1.jpg</image:loc><image:title>Kết cấu kem mỏng nhẹ thấm nhanh của Obaria Bloom</image:title><image:caption>Kết cấu kem mỏng nhẹ thấm nhanh của Obaria Bloom</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/concept-bloom.jpg</image:loc><image:title>Trải nghiệm chăm sóc làn da dịu ẩm kín đáo tại nhà cùng Obaria Bloom</image:title><image:caption>Trải nghiệm chăm sóc làn da dịu ẩm kín đáo tại nhà cùng Obaria Bloom</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/san-pham/mieng-dan-dau-bung-kinh-thao-duoc-obaria/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://obaria.com/anh/concept-mieng-dan.jpg</image:loc><image:title>Miếng dán đau bụng kinh 6 vị thảo dược Đông y Obaria chính hãng</image:title><image:caption>Miếng dán đau bụng kinh 6 vị thảo dược Đông y Obaria chính hãng</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/mieng-dan-hop.jpg</image:loc><image:title>Hộp 6 miếng dán đau bụng kinh thảo dược Obaria (Thiết bị y tế Loại A)</image:title><image:caption>Hộp 6 miếng dán đau bụng kinh thảo dược Obaria (Thiết bị y tế Loại A)</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/mieng-dan-tui.jpg</image:loc><image:title>Thiết kế 3 túi zip kín đáo tiện mang đi làm của Miếng dán Obaria</image:title><image:caption>Thiết kế 3 túi zip kín đáo tiện mang đi làm của Miếng dán Obaria</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/mieng-dan-mo.jpg</image:loc><image:title>Bên trong túi zip đựng 2 miếng dán thảo dược Obaria dễ bảo quản</image:title><image:caption>Bên trong túi zip đựng 2 miếng dán thảo dược Obaria dễ bảo quản</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/mieng-dan-mieng.jpg</image:loc><image:title>Bề mặt cao dán thảo dược mỏng nhẹ, êm dịu và dễ cắt nhỏ</image:title><image:caption>Bề mặt cao dán thảo dược mỏng nhẹ, êm dịu và dễ cắt nhỏ</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/mieng-dan-sau.jpg</image:loc><image:title>Thông tin thành phần 6 vị thảo dược và hướng dẫn sử dụng mặt sau hộp</image:title><image:caption>Thông tin thành phần 6 vị thảo dược và hướng dẫn sử dụng mặt sau hộp</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/san-pham/kem-tay-long-lo-hoi/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://obaria.com/anh/concept-tay-long.jpg</image:loc><image:title>Kem tẩy lông vùng kín Lô Hội Obaria 50g dành cho cả nam và nữ</image:title><image:caption>Kem tẩy lông vùng kín Lô Hội Obaria 50g dành cho cả nam và nữ</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/cat-lohoi.webp</image:loc><image:title>Tuýp Kem tẩy lông vùng kín Lô Hội Obaria 50g chính hãng</image:title><image:caption>Tuýp Kem tẩy lông vùng kín Lô Hội Obaria 50g chính hãng</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/tay-long-lo-hoi.jpg</image:loc><image:title>Bao bì hộp và tuýp Kem tẩy lông Lô Hội Obaria 50g chuẩn dược phẩm</image:title><image:caption>Bao bì hộp và tuýp Kem tẩy lông Lô Hội Obaria 50g chuẩn dược phẩm</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/tay-long-tp.jpg</image:loc><image:title>Bảng thành phần Muối Canxi lành tính 99% và thảo dược dịu mát</image:title><image:caption>Bảng thành phần Muối Canxi lành tính 99% và thảo dược dịu mát</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/tay-long-hdsd.jpg</image:loc><image:title>Hướng dẫn sử dụng 3 bước sạch gọn trong 5–7 phút ngay tại nhà</image:title><image:caption>Hướng dẫn sử dụng 3 bước sạch gọn trong 5–7 phút ngay tại nhà</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/tay-long-sau.jpg</image:loc><image:title>Thông tin công bố chính hãng mặt sau Kem tẩy lông Lô Hội Obaria</image:title><image:caption>Thông tin công bố chính hãng mặt sau Kem tẩy lông Lô Hội Obaria</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/san-pham/kem-tay-long-tra-xanh-obaria/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://obaria.com/anh/concept-traxanh.jpg</image:loc><image:title>Kem tẩy lông Trà Xanh Obaria 50g dành riêng cho vùng nách</image:title><image:caption>Kem tẩy lông Trà Xanh Obaria 50g dành riêng cho vùng nách</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/cat-taylong.webp</image:loc><image:title>Tuýp Kem tẩy lông Trà Xanh Obaria 50g chính hãng</image:title><image:caption>Tuýp Kem tẩy lông Trà Xanh Obaria 50g chính hãng</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/tay-long-tra-xanh.jpg</image:loc><image:title>Bao bì Kem tẩy lông Trà Xanh Obaria chiết xuất thảo dược thanh mát</image:title><image:caption>Bao bì Kem tẩy lông Trà Xanh Obaria chiết xuất thảo dược thanh mát</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/tay-long-hdsd.jpg</image:loc><image:title>Hướng dẫn tẩy lông vùng nách gọn gàng trong 5–7 phút</image:title><image:caption>Hướng dẫn tẩy lông vùng nách gọn gàng trong 5–7 phút</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/tay-long-tp.jpg</image:loc><image:title>Hoạt chất Muối Canxi lành tính và chiết xuất lá Trà Xanh dịu nhẹ</image:title><image:caption>Hoạt chất Muối Canxi lành tính và chiết xuất lá Trà Xanh dịu nhẹ</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/concept-tay-long.jpg</image:loc><image:title>Bộ sản phẩm tẩy lông Obaria chuyên biệt cho từng vùng da</image:title><image:caption>Bộ sản phẩm tẩy lông Obaria chuyên biệt cho từng vùng da</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/san-pham/kem-tay-long-cuc-la-ma-obaria-giup-loai-bo-long-duong-am-va-lam-diu-da/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://obaria.com/anh/concept-cuclama.jpg</image:loc><image:title>Kem tẩy lông Cúc La Mã Obaria 50g dành cho da thường</image:title><image:caption>Kem tẩy lông Cúc La Mã Obaria 50g dành cho da thường</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/cat-cuclama.webp</image:loc><image:title>Tuýp Kem tẩy lông Cúc La Mã Obaria 50g chính hãng</image:title><image:caption>Tuýp Kem tẩy lông Cúc La Mã Obaria 50g chính hãng</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/tay-long-cuc-la-ma.jpg</image:loc><image:title>Bao bì Kem tẩy lông Cúc La Mã cho da thường dưỡng ẩm dịu nhẹ</image:title><image:caption>Bao bì Kem tẩy lông Cúc La Mã cho da thường dưỡng ẩm dịu nhẹ</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/tay-long-hdsd.jpg</image:loc><image:title>Quy trình tẩy lông 3 bước đơn giản trong 5–7 phút tại nhà</image:title><image:caption>Quy trình tẩy lông 3 bước đơn giản trong 5–7 phút tại nhà</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/tay-long-tp.jpg</image:loc><image:title>Thành phần Muối Canxi lành tính và chiết xuất hoa Cúc La Mã</image:title><image:caption>Thành phần Muối Canxi lành tính và chiết xuất hoa Cúc La Mã</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/concept-tay-long.jpg</image:loc><image:title>Bộ sản phẩm tẩy lông Obaria thảo dược dịu mát cho từng vùng da</image:title><image:caption>Bộ sản phẩm tẩy lông Obaria thảo dược dịu mát cho từng vùng da</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/san-pham/3-phan-loai-3-son-nuoc-hoa-vung-kin-obaria/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://obaria.com/anh/concept-son.jpg</image:loc><image:title>Trọn bộ 3 thỏi Son nước hoa vùng kín Obaria 10ml (Muse, Grace, Desire)</image:title><image:caption>Trọn bộ 3 thỏi Son nước hoa vùng kín Obaria 10ml (Muse, Grace, Desire)</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/tay-ba-chai.jpg</image:loc><image:title>Thiết kế nhỏ gọn như thỏi son cầm tay của Bộ 3 Son nước hoa Obaria</image:title><image:caption>Thiết kế nhỏ gọn như thỏi son cầm tay của Bộ 3 Son nước hoa Obaria</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/decor-muse-3.jpg</image:loc><image:title>Bộ 3 sắc hương Obaria không cồn sang trọng dành cho phái đẹp</image:title><image:caption>Bộ 3 sắc hương Obaria không cồn sang trọng dành cho phái đẹp</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/mau-ba-chai.jpg</image:loc><image:title>Người mẫu cùng trọn bộ 3 mùi hương Obaria Muse, Grace và Desire</image:title><image:caption>Người mẫu cùng trọn bộ 3 mùi hương Obaria Muse, Grace và Desire</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/mau-ngang.jpg</image:loc><image:title>Trải nghiệm tinh tế cùng Bộ 3 Son nước hoa vùng kín Obaria chính hãng</image:title><image:caption>Trải nghiệm tinh tế cùng Bộ 3 Son nước hoa vùng kín Obaria chính hãng</image:caption></image:image>
+    <image:image><image:loc>https://obaria.com/anh/hero-mau-son.jpg</image:loc><image:title>Ba phiên bản hương thơm kín đáo của Obaria đầu bi lăn 10ml</image:title><image:caption>Ba phiên bản hương thơm kín đáo của Obaria đầu bi lăn 10ml</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/huong-dan-su-dung-nuoc-hoa-vung-kin-dung-cach-de-thom-lau-ma-van-an-toan/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://obaria.com/anh/concept-son.jpg</image:loc><image:title>Hướng dẫn sử dụng son nước hoa vùng kín đúng cách để thơm dịu và yên tâm</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/co-nen-dung-nuoc-hoa-vung-kin-khi-dang-trong-ky-kinh-nguyet/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://obaria.com/anh/concept-mieng-dan.jpg</image:loc><image:title>Có nên dùng son nước hoa và miếng dán thảo dược trong ngày đèn đỏ?</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/nhung-tieu-chi-chon-nuoc-hoa-vung-kin-an-toan-cho-da-nhay-cam/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://obaria.com/anh/concept-bloom.jpg</image:loc><image:title>Những tiêu chí quan trọng khi chọn mỹ phẩm cho vùng da nhạy cảm</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/5-sai-lam-khien-vung-kin-de-co-mui-du-ve-sinh-thuong-xuyen/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://obaria.com/anh/decor-muse.jpg</image:loc><image:title>5 sai lầm thường gặp khiến nàng kém tự tin dù đã vệ sinh mỗi ngày</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/bi-quyet-giu-huong-thom-co-the-suot-24h-cho-phu-nu-hien-dai/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://obaria.com/anh/decor-grace.jpg</image:loc><image:title>Bí quyết giữ hương thơm dịu nhẹ suốt ngày dài cho phụ nữ hiện đại</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/nuoc-hoa-vung-kin-co-nen-su-dung-moi-ngay-khong/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://obaria.com/anh/decor-desire.jpg</image:loc><image:title>Son nước hoa vùng kín có nên sử dụng mỗi ngày không?</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/phu-nu-sau-sinh-co-nen-su-dung-nuoc-hoa-vung-kin/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://obaria.com/anh/concept-bloom.jpg</image:loc><image:title>Phụ nữ sau sinh cần lưu ý gì khi chăm sóc vùng nhạy cảm?</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/tai-sao-vung-kin-bong-co-mui-kho-chiu-nguyen-nhan-thuong-gap-va-cach-xu-ly/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://obaria.com/anh/concept-tay-long.jpg</image:loc><image:title>Chăm sóc vùng nhạy cảm luôn thoáng mịn và những điều cần phân biệt rõ</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://obaria.com/obaria-vinh-du-lot-top-10-thuong-hieu-tin-dung-hang-dau-viet-nam-2026/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://obaria.com/anh/hoa-desire.jpg</image:loc><image:title>Hành trình Obaria mở rộng hệ sinh thái chăm sóc cá nhân chuẩn dược phẩm</image:title></image:image>
+  </url>
 </urlset>

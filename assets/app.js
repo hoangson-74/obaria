@@ -299,12 +299,15 @@
     }));
   }
   const anhChinh=document.getElementById('anh-chinh');
+  const anhChinhCap=document.getElementById('anh-chinh-cap');
   if(anhChinh){
     document.querySelectorAll('.anh-phu button').forEach(b=>b.addEventListener('click',()=>{
       document.querySelectorAll('.anh-phu button').forEach(x=>x.classList.remove('dang'));
       b.classList.add('dang');
       anhChinh.src=b.dataset.src;
       anhChinh.classList.toggle('vua',b.dataset.vua==='1');
+      if(anhChinhCap&&b.dataset.cap)anhChinhCap.textContent=b.dataset.cap;
+      if(b.dataset.cap){anhChinh.alt=b.dataset.cap;anhChinh.title=b.dataset.cap}
     }));
   }
 
@@ -329,7 +332,7 @@
       muse:{
         mood:'MUSE · NHẸ NHÀNG & TRONG TRẺO HẰNG NGÀY',
         ten:'Obaria Muse — Nhẹ nhàng, trong trẻo mỗi ngày',
-        mota:'Hương lê và hoa hồng dịu nhẹ cho những ngày thường nhật. Đứng cách một mét gần như không ai nhận ra, vừa đủ để nàng luôn thấy mình sạch thoáng và tự tin.',
+        mota:'Hương lê tươi quyện hoa hồng và lan Nam Phi nhẹ nhàng, không nồng gắt, mang lại cảm giác sạch thoáng, chỉn chu và tự tin trọn ngày dài.',
         key:'✦ Kết hợp YogaBiotics™ (Hàn Quốc) cho cảm giác trong trẻo, tự tin suốt ngày dài.',
         t1:'Lê, hoa hồng, lá xanh, trái cây chín mọng và vỏ cam',
         t2:'Hoa hồng, diên vĩ, đào, hoa nhài và lan Nam Phi',
@@ -345,7 +348,7 @@
       grace:{
         mood:'GRACE · THANH LỊCH & SANG TRỌNG ĐI LÀM',
         ten:'Obaria Grace — Thanh lịch, trưởng thành và sang trọng',
-        mota:'Lựa chọn lý tưởng khi đi làm, gặp đối tác hay dự tiệc cần sự chỉn chu. Hương hoa cam tinh khiết hòa cùng hoa nhài và quả óc chó dịu dàng, sang trọng ở cự ly gần.',
+        mota:'Lựa chọn lý tưởng khi đi làm, gặp đối tác hay dự tiệc cần sự chỉn chu. Hương hoa cam tinh khiết hòa quyện hoa nhài và quả óc chó dịu dàng, sang trọng và tinh tế.',
         key:'✦ Kết hợp YogaBiotics™ (Hàn Quốc) mang lại phong thái thanh lịch và sang trọng.',
         t1:'Hoa cam thanh khiết, sạch sẽ và tinh tế',
         t2:'Hoa nhài mềm mại quyện cùng quả óc chó ngọt dịu',
@@ -361,8 +364,8 @@
       desire:{
         mood:'DESIRE · NGỌT ẤM & QUYẾN RŨ HẸN HÒ',
         ten:'Obaria Desire — Một đêm, ba tầng cảm xúc',
-        mota:'Phiên bản đặc biệt dành riêng cho những buổi hẹn hò và khoảnh khắc riêng tư của hai người. Sắc hương ngọt ấm, sâu lắng và nồng nàn khi ở thật gần.',
-        key:'✦ Ứng dụng SensFeel™ for Her (Tây Ban Nha) cho nét hương quyến rũ khó quên.',
+        mota:'Phiên bản đặc biệt dành riêng cho những buổi hẹn hò và khoảnh khắc riêng tư. Sắc hương ngọt ấm, sâu lắng kết hợp phức hợp hoa nhài và quả carob SensFeel™ đầy lôi cuốn.',
+        key:'✦ Ứng dụng SensFeel™ for Her (Tây Ban Nha) tôn lên nét hương nữ tính quyến rũ.',
         t1:'Quýt, cam bergamot, tiêu đen và chút rum ấm áp',
         t2:'Nhài Sambac, hoa mộc lan, hoa hồng và diên vĩ',
         t3:'Gỗ đàn hương, hoắc hương, đậu tonka, xạ hương trắng và hổ phách',
@@ -533,23 +536,33 @@
     }
   }
 
-  /* CONCEPT 02: KEM DƯỠNG HỒNG OBARIA BLOOM — CHUYỂN TRỰC TIẾP BẢN THƯỜNG ↔ BẢN ĐẶC BIỆT PREMIUM */
+  /* CONCEPT 02: KEM DƯỠNG HỒNG OBARIA BLOOM — HIỂN THỊ RIÊNG BIỆT TỪNG PHIÊN BẢN (BẤM BẢN NÀO CHỈ HIỆN BẢN ĐÓ) */
   const cBloom=document.getElementById('world-bloom');
   if(cBloom){
     const BL={
       thuong:{
+        tag:'02 · Kem dưỡng hồng Obaria Bloom 50g · Phiên bản Thường hộp xanh',
         badge:'✦ Bloom Thường · Hộp xanh dịu ẩm mỗi ngày',
+        title:'Obaria Bloom — Dịu ẩm và dưỡng hồng nhẹ nhàng mỗi ngày',
+        lead:'Lựa chọn tập trung trọn vẹn vào nuôi dưỡng vùng da nhạy cảm mềm mịn, sáng đều và hồng hào tự nhiên ngay tại nhà — không xâm lấn, không chứa hydroquinone hay corticoid.',
+        feats:[
+          {b:'Hiệu ứng bề mặt tức thì',h:'2 lớp sáng mịn bên ngoài',p:'Chất kem mỏng mịn thấm nhanh giúp bề mặt da trông sáng đều ngay khi thoa, khô thoáng và không gây nhờn bết hay dính áo.'},
+          {b:'Dịu ẩm chuyên sâu mỗi ngày',h:'Panthenol B5 & YogaBiotics™',p:'Kết hợp mật ong lên men, Panthenol (B5) cùng trọn nền 4 chốt nuôi dưỡng giúp làm mềm dịu làn da nhạy cảm đều đặn từng tuần.'}
+        ],
         link:'san-pham/kem-duong-hong-vung-kin-obaria-bloom/index.html',
-        cta:'Xem Bloom Bản Thường',
-        link2:'san-pham/kem-duong-hong-vung-kin-obaria-bloom-premium/index.html',
-        cta2:'Xem Bản Đặc Biệt Premium'
+        cta:'Xem chi tiết Bloom Thường'
       },
       premium:{
+        tag:'02 · Kem dưỡng hồng Obaria Bloom 50g · Phiên bản Đặc Biệt',
         badge:'★ Bản Đặc Biệt · SensFeel™ & Menthol mát lạnh',
+        title:'Obaria Bloom Premium — Dưỡng hồng quyến rũ & mát lạnh tức thì',
+        lead:'Giữ trọn 100% nền 4 chốt dưỡng hồng bền bỉ của Obaria Bloom, bản Đặc Biệt nâng tầm trải nghiệm với phức hợp hương nữ tính <b>SensFeel™ for Her</b> và tinh chất lá bạc hà mát lạnh ngay khi thoa.',
+        feats:[
+          {b:'Độc quyền Bản Đặc Biệt',h:'SensFeel™ for Her là gì?',p:'Phức hợp cao cấp từ hoa nhài và quả carob do Provital (Tây Ban Nha) phát triển, mang lại sắc hương nữ tính đầy lôi cuốn giúp nàng tự tin tỏa sức hút tự nhiên.'},
+          {b:'Trải nghiệm giác quan tức thì',h:'Menthol mát lạnh bạc hà',p:'Tạo cảm giác the mát, thoáng nhẹ và sảng khoái ngay sau khi thoa, chất kem mịn mượt thấm nhanh không nhờn bết, không chứa corticoid hay hydroquinone.'}
+        ],
         link:'san-pham/kem-duong-hong-vung-kin-obaria-bloom-premium/index.html',
-        cta:'Xem Bản Đặc Biệt Premium',
-        link2:'san-pham/kem-duong-hong-vung-kin-obaria-bloom/index.html',
-        cta2:'Xem Bloom Bản Thường'
+        cta:'Xem chi tiết Bloom Premium'
       }
     };
     const CHOT={
@@ -561,16 +574,23 @@
     const chonBloom=k=>{
       const d=BL[k];if(!d)return;
       cBloom.setAttribute('data-ban',k);
-      cBloom.querySelectorAll('.bloom-jar, .vs-card').forEach(x=>{
+      cBloom.querySelectorAll('.bloom-jar, .bloom-tab').forEach(x=>{
         const on=x.dataset.ban===k;
         x.classList.toggle('dang',on);
         if(x.hasAttribute('aria-selected'))x.setAttribute('aria-selected',String(on));
       });
+      const bTag=document.getElementById('bloom-tag');if(bTag)bTag.textContent=d.tag;
       const bEl=document.getElementById('bloom-live-badge');if(bEl)bEl.textContent=d.badge;
+      const bTitle=document.getElementById('bloom-title');if(bTitle)bTitle.textContent=d.title;
+      const bLead=document.getElementById('bloom-lead');if(bLead)bLead.innerHTML=d.lead;
+      const bFeats=document.getElementById('bloom-feats');
+      if(bFeats){
+        bFeats.innerHTML=d.feats.map(f=>`<div class="bf-card"><span class="bf-badge">${f.b}</span><h4>${f.h}</h4><p>${f.p}</p></div>`).join('');
+        bFeats.style.animation='none';void bFeats.offsetWidth;bFeats.style.animation='fadeUpSm .35s ease';
+      }
       const cta=document.getElementById('bloom-cta');if(cta){cta.href=d.link;cta.textContent=d.cta}
-      const cta2=document.getElementById('bloom-cta-2');if(cta2){cta2.href=d.link2;cta2.textContent=d.cta2}
     };
-    cBloom.querySelectorAll('.bloom-jar, .vs-card').forEach(btn=>btn.addEventListener('click',()=>chonBloom(btn.dataset.ban)));
+    cBloom.querySelectorAll('.bloom-jar, .bloom-tab').forEach(btn=>btn.addEventListener('click',()=>chonBloom(btn.dataset.ban)));
     const chotBox=document.getElementById('chot-detail');
     cBloom.querySelectorAll('.chot-btn').forEach(btn=>btn.addEventListener('click',()=>{
       const d=CHOT[btn.dataset.chot];if(!d||!chotBox)return;
@@ -648,7 +668,7 @@
       ],
       thong:[
         {nh:'Khai thông · Xua lạnh và gỡ nghẽn',ten:'Ngải cứu & Hương phụ',nd:'Ngải cứu giúp làm ấm, hương phụ hỗ trợ hành khí và giảm ứ trệ — cặp thảo dược kinh điển trong phụ khoa Đông y.'},
-        {nh:'Hương dược liệu dịu nhẹ',ten:'Chỉ ngửi gần mới thấy',nd:'Thoang thoảng hương quế ấm và bạc hà mát, không nồng gắt như dầu gió nên đi làm ngồi cạnh đồng nghiệp vẫn hoàn toàn tự tin.'}
+        {nh:'Hương dược liệu dịu nhẹ',ten:'Thảo mộc dịu nhẹ, kín đáo',nd:'Thoang thoảng hương quế ấm và bạc hà mát, không nồng gắt như dầu gió nên đi làm ngồi cạnh đồng nghiệp vẫn hoàn toàn tự tin.'}
       ],
       dungcho:[
         {nh:'Dẫn đường · Lưu thông đúng chỗ',ten:'Ích mẫu & Ngưu tất',nd:'Ích mẫu hỗ trợ lưu thông, ngưu tất dẫn hơi ấm xuống đúng vùng bụng dưới và thắt lưng, giúp dịu cảm giác ê ẩm ngày đèn đỏ.'},
@@ -663,16 +683,17 @@
     }));
   }
 
-  /* Lọc sản phẩm trên trang /san-pham/ + cập nhật tiêu đề đúng theo dòng sản phẩm được chọn */
+  /* Lọc sản phẩm theo 4 nhóm trên trang /san-pham/ + cập nhật tiêu đề đúng theo dòng sản phẩm được chọn */
   const luoiSp=document.getElementById('luoi-sp');
+  const cacNhom=luoiSp?[...luoiSp.querySelectorAll('.sp-group')]:[];
   const cacThe=luoiSp?[...luoiSp.querySelectorAll('.the')]:[];
   if(cacThe.length){
     const NHOM_INFO={
-      'tat-ca':{h:'Tất cả sản phẩm Obaria',p:'Trọn bộ 4 dòng sản phẩm chăm sóc vùng riêng tư chuẩn nhà máy dược phẩm: son nước hoa không cồn, kem dưỡng hồng Obaria Bloom, bộ sản phẩm tẩy lông Obaria và miếng dán 6 vị thảo dược.'},
-      'son':{h:'Son nước hoa vùng kín Obaria 10ml',p:'Ba sắc hương tinh tế Muse, Grace và Desire cùng Bộ 3 đủ mood — thiết kế đầu bi lăn 10ml không cồn, lưu hương dịu nhẹ ở cự ly gần.'},
-      'bloom':{h:'Kem dưỡng hồng Obaria Bloom 50g',p:'Gồm phiên bản Bloom Thường dịu ẩm và Bản Đặc Biệt Bloom Premium hương hoa nhài SensFeel™ mát lạnh, khuyên dùng theo lộ trình 3 tháng.'},
-      'tay-long':{h:'Bộ sản phẩm tẩy lông Obaria',p:'Kết hợp Muối Canxi lành tính tinh khiết 99% nhập khẩu từ Đức và chiết xuất thảo dược dịu mát cho vùng kín (Lô Hội), vùng nách (Trà Xanh) và da thường (Cúc La Mã).'},
-      'mieng-dan':{h:'Miếng dán 6 vị thảo dược Đông y Obaria',p:'Cao dán thảo dược phối hợp 6 vị Đông y theo 3 cặp Ấm – Thông – Đúng chỗ, làm ấm bụng êm dịu và hỗ trợ giảm đau bụng trong kỳ kinh nguyệt.'}
+      'tat-ca':{h:'Danh mục sản phẩm Obaria',p:'Trọn bộ 4 dòng sản phẩm chăm sóc vùng riêng tư theo quy chuẩn dược phẩm: Son nước hoa không cồn, Kem dưỡng hồng Obaria Bloom, Miếng dán 6 vị thảo dược và Bộ sản phẩm tẩy lông Obaria.'},
+      'son':{h:'Son nước hoa vùng kín Obaria 10ml',p:'Trọn bộ 3 sắc hương không cồn (Bộ 3 đủ mood · Desire · Muse · Grace) thiết kế đầu bi lăn 10ml tinh tế và kín đáo.'},
+      'bloom':{h:'Kem dưỡng hồng Obaria Bloom 50g',p:'Gồm Bản Đặc Biệt Bloom Premium (SensFeel™ & Menthol mát lạnh) và Bloom Bản Thường dịu ẩm, khuyên dùng theo lộ trình 3 tháng.'},
+      'mieng-dan':{h:'Miếng dán 6 vị thảo dược Đông y Obaria',p:'Cao dán thảo dược phối hợp 6 vị Đông y theo 3 cặp Ấm – Thông – Đúng chỗ, làm ấm bụng êm dịu và hỗ trợ giảm đau bụng trong kỳ kinh nguyệt.'},
+      'tay-long':{h:'Bộ sản phẩm tẩy lông Obaria',p:'Kết hợp Muối Canxi lành tính tinh khiết 99% nhập khẩu từ Đức và chiết xuất thảo dược dịu mát cho vùng kín (Lô Hội), vùng nách (Trà Xanh) và da thường (Cúc La Mã).'}
     };
     const pTitle=document.getElementById('sp-page-title'),pDesc=document.getElementById('sp-page-desc');
     const locTheo=nhom=>{
@@ -680,12 +701,15 @@
         const on=b.dataset.nhom===nhom;
         b.classList.toggle('chon',on);b.setAttribute('aria-selected',String(on));
       });
-      cacThe.forEach(t=>t.classList.toggle('an',nhom!=='tat-ca'&&t.dataset.nhom!==nhom));
+      if(cacNhom.length){
+        cacNhom.forEach(g=>g.classList.toggle('an',nhom!=='tat-ca'&&g.dataset.nhom!==nhom));
+      }else{
+        cacThe.forEach(t=>t.classList.toggle('an',nhom!=='tat-ca'&&t.dataset.nhom!==nhom));
+      }
       const info=NHOM_INFO[nhom];
       if(info){if(pTitle)pTitle.textContent=info.h;if(pDesc)pDesc.textContent=info.p}
-      if(luoiSp.classList.contains('rail-sp'))luoiSp.scrollTo({left:0,behavior:'smooth'});
     };
-    document.querySelectorAll('.loc').forEach(b=>b.addEventListener('click',()=>locTheo(b.dataset.nhom)));
+    document.querySelectorAll('button.loc').forEach(b=>b.addEventListener('click',()=>locTheo(b.dataset.nhom)));
     const params=new URLSearchParams(location.search);
     const q=params.get('nhom');
     if(q)locTheo(q);
@@ -693,11 +717,6 @@
     if(sq){
       const nq=boDau(sq);
       cacThe.forEach(t=>t.classList.toggle('an',!boDau(t.textContent).includes(nq)));
-    }
-    const btnTruoc=document.getElementById('rail-truoc'), btnSau=document.getElementById('rail-sau');
-    if(btnTruoc&&btnSau){
-      btnTruoc.addEventListener('click',()=>luoiSp.scrollBy({left:-330,behavior:'smooth'}));
-      btnSau.addEventListener('click',()=>luoiSp.scrollBy({left:330,behavior:'smooth'}));
     }
   }
 
@@ -805,14 +824,53 @@
     },2200);
   }
 
-  /* Form nhận tin */
-  const ft=document.getElementById('form-tin');
-  if(ft)ft.addEventListener('submit',e=>{
-    e.preventDefault();
-    const b=document.getElementById('bao-tin');
-    if(b)b.textContent='Cảm ơn nàng đã đăng ký. Obaria sẽ gửi thông tin ưu đãi kín đáo đến nàng.';
-    ft.reset();
-  });
+  /* Khối Đặt hàng đếm ngược trên trang chủ (giống trang gốc obaria.com + chọn đủ 4 dòng sản phẩm) */
+  const fNhanh=document.getElementById('form-dat-nhanh');
+  if(fNhanh){
+    const oCards=[...fNhanh.querySelectorAll('.op-card')];
+    const sumBar=document.getElementById('order-summary-bar');
+    const capNhatTomTat=()=>{
+      const chosen=[];
+      let total=0;
+      oCards.forEach(c=>{
+        const v=Math.max(0,parseInt(c.querySelector('input').value,10)||0);
+        c.classList.toggle('co-chon',v>0);
+        if(v>0){total+=v;chosen.push(`${c.dataset.opName.replace('Son nước hoa ','').replace('Kem dưỡng hồng ','').replace('Kem tẩy lông ','')} ×${v}`)}
+      });
+      if(sumBar){
+        sumBar.innerHTML=total
+          ? `Đang chọn: <b>${total} sản phẩm</b> (${chosen.join(', ')})`
+          : `Vui lòng chọn ít nhất 1 sản phẩm bên trên để đặt hàng nhanh.`;
+      }
+      return {total,chosen};
+    };
+    fNhanh.querySelectorAll('.ocat-tab').forEach(tab=>tab.addEventListener('click',()=>{
+      const cat=tab.dataset.ocat;
+      fNhanh.querySelectorAll('.ocat-tab').forEach(x=>{const on=x===tab;x.classList.toggle('dang',on);x.setAttribute('aria-selected',String(on))});
+      oCards.forEach(c=>c.classList.toggle('an',c.dataset.ocat!==cat));
+    }));
+    fNhanh.addEventListener('click',e=>{
+      const btn=e.target.closest('[data-opd]');if(!btn)return;
+      const inp=btn.parentElement.querySelector('input');
+      inp.value=String(Math.max(0,Math.min(50,(parseInt(inp.value,10)||0)+(+btn.dataset.opd))));
+      capNhatTomTat();
+    });
+    capNhatTomTat();
+    fNhanh.addEventListener('submit',e=>{
+      e.preventDefault();
+      const {total}=capNhatTomTat();
+      const b=document.getElementById('bao-tin');
+      if(!total){if(b)b.textContent='Nàng hãy chọn ít nhất 1 sản phẩm trước khi bấm đặt hàng nhé!';return}
+      const fd=new FormData(fNhanh);
+      const items=oCards.map(c=>({ten:c.dataset.opName,sl:parseInt(c.querySelector('input').value,10)||0})).filter(x=>x.sl>0);
+      const ma='OBR-'+Math.floor(100000+Math.random()*900000);
+      localStorage.setItem('obaria_don_moi',JSON.stringify({
+        ma,ten:fd.get('ten'),sdt:fd.get('sdt'),diachi:fd.get('diachi'),
+        kindao:true,ghichu:fd.get('ghichu')||'',items,thoiGian:new Date().toLocaleString('vi-VN')
+      }));
+      location.href=ROOT+'cam-on/index.html';
+    });
+  }
 
   /* Hiệu ứng cuộn: thanh tiến trình + header + sản phẩm/thảo mộc bay + Danh mục sản phẩm 4 dòng đổi nền theo cuộn & bấm */
   const dau=document.getElementById('dau');
@@ -829,15 +887,15 @@
   const vLink=document.getElementById('vong-link');
   const DM_DONG=[
     {
-      theme:'son',ten:'Son nước hoa vùng kín Obaria',btn:'Xem tất cả Son nước hoa →',link:'san-pham/index.html?nhom=son',
+      theme:'son',ten:'Son nước hoa vùng kín Obaria',btn:'Xem tất cả Son nước hoa →',link:'san-pham/son-nuoc-hoa-vung-kin/index.html',
       notes:[
         {sm:'Điểm nổi bật 01',h:'3 sắc hương tinh tế',p:'Muse trong trẻo hằng ngày, Grace sang trọng đi làm và Desire ngọt ấm cho buổi hẹn hò.'},
         {sm:'Điểm nổi bật 02',h:'Đầu bi lăn 10ml không cồn',p:'Nhỏ gọn kín đáo như thỏi son, dịu nhẹ cho da nhạy cảm và dùng tiết kiệm 3–4 tháng.'},
-        {sm:'Điểm nổi bật 03',h:'Hương thơm cự ly gần',p:'Lưu hương thoang thoảng thanh lịch để chỉ người ở thật gần mới cảm nhận rõ nét.'}
+        {sm:'Điểm nổi bật 03',h:'Lưu hương thanh lịch',p:'Công thức dịu nhẹ không nồng gắt, giữ sắc hương tinh tế và tự tin suốt cả ngày dài.'}
       ]
     },
     {
-      theme:'bloom',ten:'Kem dưỡng hồng Obaria Bloom',btn:'Xem tất cả Obaria Bloom →',link:'san-pham/index.html?nhom=bloom',
+      theme:'bloom',ten:'Kem dưỡng hồng Obaria Bloom',btn:'Xem tất cả Obaria Bloom →',link:'san-pham/kem-duong-hong-vung-kin/index.html',
       notes:[
         {sm:'Điểm nổi bật 01',h:'Bản Thường & Bản Đặc Biệt',p:'Chọn Bloom Thường dịu ẩm hoặc Bloom Premium thêm hương hoa nhài SensFeel™ và Menthol mát lạnh.'},
         {sm:'Điểm nổi bật 02',h:'Cơ chế 4 chốt bên trong',p:'Kết hợp Alpha-Arbutin, Vitamin B3, 5 chiết xuất thực vật và YogaBiotics™, không chứa corticoid.'},
@@ -845,7 +903,7 @@
       ]
     },
     {
-      theme:'taylong',ten:'Bộ sản phẩm tẩy lông Obaria',btn:'Xem Bộ sản phẩm tẩy lông →',link:'san-pham/index.html?nhom=tay-long',
+      theme:'taylong',ten:'Bộ sản phẩm tẩy lông Obaria',btn:'Xem Bộ sản phẩm tẩy lông →',link:'san-pham/kem-tay-long/index.html',
       notes:[
         {sm:'Điểm nổi bật 01',h:'Muối Canxi lành tính 99%',p:'Nhập khẩu trực tiếp từ hãng Bruno Bock (Đức), làm mềm sợi lông dày cứng chỉ sau 5–7 phút.'},
         {sm:'Điểm nổi bật 02',h:'Chiết xuất thảo dược dịu mát',p:'Kết hợp Lô Hội, Trà Xanh và Cúc La Mã giúp làm dịu làn da, không gây đau rát hay mùi nồng hắc.'},
@@ -853,7 +911,7 @@
       ]
     },
     {
-      theme:'miengdan',ten:'Miếng dán 6 vị thảo dược Obaria',btn:'Xem Miếng dán 6 vị thảo dược →',link:'san-pham/index.html?nhom=mieng-dan',
+      theme:'miengdan',ten:'Miếng dán 6 vị thảo dược Obaria',btn:'Xem Miếng dán 6 vị thảo dược →',link:'san-pham/mieng-dan-dau-bung-kinh/index.html',
       notes:[
         {sm:'Điểm nổi bật 01',h:'6 vị thảo dược Đông y',p:'Phối hợp theo 3 cặp Ấm – Thông – Đúng chỗ từ Quế, Gừng khô, Ngải cứu, Hương phụ, Ích mẫu và Ngưu tất.'},
         {sm:'Điểm nổi bật 02',h:'Hơi ấm dịu êm, không nóng gắt',p:'Cân bằng nóng và mát nhờ bạc hà, long não giúp vùng bụng dưới và thắt lưng ấm lên nhẹ nhàng.'},
