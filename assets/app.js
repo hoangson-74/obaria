@@ -1021,7 +1021,7 @@
   let curVong=-1, vongClickLock=0, dialDeg=0;
   const vongOrb=document.getElementById('vong-orb');
   const vongDial=document.getElementById('vong-dial');
-  const setVongStage=(idx,dir=0)=>{
+  const setVongStage=(idx,dir=0,fromScroll=false)=>{
     if(!vongSec)return;
     const norm=(idx%4+4)%4;
     if(norm===curVong)return;
@@ -1029,8 +1029,9 @@
     curVong=norm;
     const d=DM_DONG[norm];if(!d)return;
     vongSec.setAttribute('data-theme',d.theme);
-    /* Xoay vòng la bàn vàng mượt theo chiều xoay */
-    if(vongDial){
+    /* Xoay vòng la bàn vàng mượt theo chiều xoay (khi cuộn trên máy tính thì góc xoay đi liên tục theo cuộn) */
+    if(vongDial&&!fromScroll){
+      vongDial.classList.remove('scroll-spin');
       if(dir!==0){dialDeg+=dir*90}
       else if(prev>=0){
         let diff=norm-prev;
@@ -1154,8 +1155,15 @@
       const p=Math.min(1,Math.max(0,-rv.top/Math.max(1,rv.height-vh)));
       if(!it&&nenLua)nenLua.style.transform='translate3d(0,'+((p-.5)*-48).toFixed(1)+'px,0) scale('+(1.04+p*.05).toFixed(3)+')';
       if(Date.now()>vongClickLock&&rv.top<=vh*.25&&rv.bottom>=vh*.5){
+        if(!it&&vongDial){
+          dialDeg=p*270;
+          vongDial.classList.add('scroll-spin');
+          vongDial.style.transform=`rotate(${dialDeg.toFixed(1)}deg)`;
+        }
         const stage=Math.min(3,Math.floor(p*4));
-        setVongStage(stage);
+        setVongStage(stage,0,true);
+      }else if(vongDial){
+        vongDial.classList.remove('scroll-spin');
       }
     }
   }
