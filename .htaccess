@@ -1,8 +1,30 @@
 RewriteEngine On
+
+# Chuẩn hóa HTTPS và non-www (bảo toàn SEO gốc obaria.com)
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.obaria\.com$ [NC]
+RewriteRule ^(.*)$ https://obaria.com/$1 [L,R=301]
+
+# Chuyển hướng 301 toàn bộ URL cũ đã gom gọn để không mất thứ hạng Google
 RewriteRule ^shop/?$ /san-pham/ [R=301,L]
-RewriteRule ^san-pham/3-phan-loai-3-son-nuoc-hoa-vung-kin-obaria/?$ /san-pham/son-nuoc-hoa-vung-kin-obaria-muse/ [R=301,L]
 RewriteRule ^hoi-dap/?$ /faq-cau-hoi-thuong-gap/ [R=301,L]
+RewriteRule ^hoidap/hsd/?$ /faq-cau-hoi-thuong-gap/ [R=301,L]
+RewriteRule ^tai-khoan/?$ /lien-he/ [R=301,L]
+RewriteRule ^tam-quan-trong-cua-duoc-dien-viet-nam-vi-doi-voi-nganh-duoc-hien-nay/?$ /blog/ [R=301,L]
+RewriteRule ^tu-khoa-san-pham/mieng-dan-dau-bung-kinh-thao-duoc-obaria/?$ /san-pham/mieng-dan-dau-bung-kinh-thao-duoc-obaria/ [R=301,L]
+RewriteRule ^author/.*$ /gioi-thieu/ [R=301,L]
+RewriteRule ^blocks/.*$ / [R=301,L]
 
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
 </IfModule>
