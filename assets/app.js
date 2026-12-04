@@ -15,7 +15,7 @@
       let W=0,H=0,mx=.5,my=.5;
       const resize=()=>{
         const r=cv.parentElement.getBoundingClientRect();
-        const dpr=Math.min(devicePixelRatio||1,2);
+        const dpr=dt()?Math.min(devicePixelRatio||1,1.25):Math.min(devicePixelRatio||1,1.8);
         W=r.width;H=r.height;
         cv.width=Math.max(1,Math.floor(W*dpr));
         cv.height=Math.max(1,Math.floor(H*dpr));
@@ -30,7 +30,7 @@
           my=(e.clientY-r.top)/Math.max(1,r.height);
         });
       }
-      const count=dt()?22:42;
+      const count=dt()?16:38;
       const pts=Array.from({length:count},(_,i)=>({
         x:Math.random(),y:Math.random(),
         vy:.00018+Math.random()*.00034,
@@ -46,7 +46,7 @@
         ctx.translate(x,y);
         ctx.fillStyle=dark?`rgba(248,223,182,${alpha})`:`rgba(255,253,248,${alpha})`;
         ctx.shadowColor=dark?'rgba(243,205,146,.95)':'rgba(214,162,96,.85)';
-        ctx.shadowBlur=10;
+        ctx.shadowBlur=dt()?5:10;
         ctx.beginPath();
         for(let i=0;i<8;i++){
           const rr=i%2===0?rad:rad*.24;
@@ -56,10 +56,11 @@
         }
         ctx.closePath();ctx.fill();ctx.restore();
       };
-      let vis=true;
-      new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:0}).observe(cv.parentElement);
+      let vis=false,rafId=0;
       const tick=()=>{
-        if(vis&&W>0&&H>0){
+        rafId=0;
+        if(!vis||document.hidden)return;
+        if(W>0&&H>0){
           ctx.clearRect(0,0,W,H);
           const ox=(mx-.5)*18, oy=(my-.5)*14;
           for(const p of pts){
@@ -78,9 +79,11 @@
             }
           }
         }
-        requestAnimationFrame(tick);
+        rafId=requestAnimationFrame(tick);
       };
-      requestAnimationFrame(tick);
+      const startStop=on=>{vis=on;if(on&&!rafId&&!document.hidden){if(!W||!H)resize();rafId=requestAnimationFrame(tick)}else if(!on&&rafId){cancelAnimationFrame(rafId);rafId=0}};
+      new IntersectionObserver(es=>startStop(es[0].isIntersecting),{rootMargin:'80px 0px'}).observe(cv.parentElement);
+      document.addEventListener('visibilitychange',()=>{if(document.hidden&&rafId){cancelAnimationFrame(rafId);rafId=0}else if(!document.hidden&&vis&&!rafId){rafId=requestAnimationFrame(tick)}});
     });
   }
 
@@ -411,18 +414,17 @@
     const sCv=document.getElementById('son-fx-canvas');
     if(sCv&&!it){
       const ctx=sCv.getContext('2d');
-      let W=0,H=0,vis=true;
+      let W=0,H=0,vis=false,sRaf=0;
       const resize=()=>{
         const r=cSon.getBoundingClientRect();
-        const dpr=Math.min(devicePixelRatio||1,2);
+        const dpr=dt()?Math.min(devicePixelRatio||1,1.25):Math.min(devicePixelRatio||1,1.75);
         W=r.width;H=r.height;
         sCv.width=Math.max(1,Math.floor(W*dpr));
         sCv.height=Math.max(1,Math.floor(H*dpr));
         ctx.setTransform(dpr,0,0,dpr,0,0);
       };
-      resize();addEventListener('resize',resize);
-      new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:0}).observe(cSon);
-      const cnt=dt()?20:36;
+      addEventListener('resize',()=>{if(vis)resize()});
+      const cnt=dt()?16:34;
       const items=Array.from({length:cnt},(_,i)=>({
         x:Math.random(),y:Math.random(),
         vy:.00024+Math.random()*.00038,
@@ -501,7 +503,9 @@
         ctx.restore();
       };
       const loop=()=>{
-        if(vis&&W>0&&H>0){
+        sRaf=0;
+        if(!vis||document.hidden)return;
+        if(W>0&&H>0){
           ctx.clearRect(0,0,W,H);
           const mode=cSon.getAttribute('data-mui')||'muse';
           for(const p of items){
@@ -530,9 +534,11 @@
             }
           }
         }
-        requestAnimationFrame(loop);
+        sRaf=requestAnimationFrame(loop);
       };
-      requestAnimationFrame(loop);
+      const toggleSon=on=>{vis=on;if(on&&!sRaf&&!document.hidden){resize();sRaf=requestAnimationFrame(loop)}else if(!on&&sRaf){cancelAnimationFrame(sRaf);sRaf=0}};
+      new IntersectionObserver(es=>toggleSon(es[0].isIntersecting),{rootMargin:'90px 0px'}).observe(cSon);
+      document.addEventListener('visibilitychange',()=>{if(document.hidden&&sRaf){cancelAnimationFrame(sRaf);sRaf=0}else if(!document.hidden&&vis&&!sRaf){sRaf=requestAnimationFrame(loop)}});
     }
   }
 
@@ -887,6 +893,7 @@
       const inp=btn.parentElement.querySelector('input');
       inp.value=String(Math.max(0,Math.min(50,(parseInt(inp.value,10)||0)+(+btn.dataset.opd))));
       capNhatTomTat();
+      if(sumBar&&!it){sumBar.classList.remove('pulse-upd');void sumBar.offsetWidth;sumBar.classList.add('pulse-upd');setTimeout(()=>sumBar.classList.remove('pulse-upd'),420)}
     });
     capNhatTomTat();
     fNhanh.addEventListener('submit',e=>{
@@ -1032,5 +1039,272 @@
     const the=[...document.querySelectorAll('.the')].filter(c=>c.querySelector('.doi'));
     let n=0;
     setInterval(()=>{n++;the.forEach((c,i)=>setTimeout(()=>c.classList.toggle('lat',n%2===1),i*220))},3600);
+  }
+
+  /* ===== HỆ THỐNG HIỆU ỨNG ĐỘNG CAO CẤP 60FPS — CHỈ CHẠY KHI VÀO KHUNG HÌNH (SIÊU NHẸ TRÊN 4G MOBILE) ===== */
+  if(!it){
+    const runLazyCanvas=(cvId,hostEl,makeItems,drawFrame)=>{
+      const cv=document.getElementById(cvId);
+      if(!cv||!hostEl)return;
+      const ctx=cv.getContext('2d');if(!ctx)return;
+      let W=0,H=0,vis=false,raf=0,items=null;
+      const resize=()=>{
+        const r=hostEl.getBoundingClientRect();
+        const dpr=dt()?Math.min(devicePixelRatio||1,1.25):Math.min(devicePixelRatio||1,1.75);
+        W=r.width;H=r.height;
+        cv.width=Math.max(1,Math.floor(W*dpr));
+        cv.height=Math.max(1,Math.floor(H*dpr));
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+      };
+      const tick=()=>{
+        raf=0;
+        if(!vis||document.hidden)return;
+        if(W>0&&H>0){
+          if(!items)items=makeItems(dt());
+          ctx.clearRect(0,0,W,H);
+          drawFrame(ctx,W,H,items,hostEl);
+        }
+        raf=requestAnimationFrame(tick);
+      };
+      const toggle=on=>{
+        vis=on;
+        if(on&&!raf&&!document.hidden){resize();raf=requestAnimationFrame(tick)}
+        else if(!on&&raf){cancelAnimationFrame(raf);raf=0}
+      };
+      addEventListener('resize',()=>{if(vis)resize()});
+      new IntersectionObserver(es=>toggle(es[0].isIntersecting),{rootMargin:'90px 0px'}).observe(hostEl);
+      document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}else if(!document.hidden&&vis&&!raf){raf=requestAnimationFrame(tick)}});
+    };
+
+    /* 1. Canvas Bloom: Cánh hoa anh đào bay + sương ngọc trai (Premium) ↔ Lá thảo mộc & giọt ẩm (Thường) */
+    runLazyCanvas('bloom-fx-canvas',cBloom,isMb=>Array.from({length:isMb?15:30},(_,i)=>({
+      x:Math.random(),y:Math.random(),
+      vy:.00032+Math.random()*.00045,vx:(Math.random()-.35)*.00028,
+      sz:6+Math.random()*9,rot:Math.random()*Math.PI*2,vr:(Math.random()-.5)*.018,
+      ph:Math.random()*Math.PI*2,sp:.025+Math.random()*.03,spark:i%4===0
+    })),(ctx,W,H,pts,host)=>{
+      const prem=host.getAttribute('data-ban')!=='thuong';
+      for(const p of pts){
+        p.y+=prem?p.vy:-p.vy*.85; p.x+=p.vx+Math.sin(p.ph)*.00022; p.rot+=p.vr; p.ph+=p.sp;
+        if(p.y>1.08){p.y=-.06;p.x=Math.random()}
+        if(p.y<-.08){p.y=1.06;p.x=Math.random()}
+        if(p.x>1.06)p.x=-.05; if(p.x<-.06)p.x=1.05;
+        const px=p.x*W, py=p.y*H, tw=.45+.55*(.5+.5*Math.sin(p.ph));
+        if(p.spark){
+          ctx.save();ctx.translate(px,py);
+          ctx.fillStyle=prem?`rgba(255,214,228,${(tw*.78).toFixed(2)})`:`rgba(166,224,180,${(tw*.7).toFixed(2)})`;
+          ctx.beginPath();
+          const r=p.sz*.55;
+          for(let k=0;k<8;k++){const rr=k%2===0?r:r*.22,a=k*Math.PI/4;k?ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):ctx.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}
+          ctx.closePath();ctx.fill();ctx.restore();
+        }else if(prem){
+          /* Cánh hoa anh đào rơi nghiêng mềm mại */
+          ctx.save();ctx.translate(px,py);ctx.rotate(p.rot);ctx.scale(1,.62+.38*Math.cos(p.ph));
+          ctx.beginPath();
+          ctx.moveTo(0,-p.sz);
+          ctx.bezierCurveTo(p.sz*.95,-p.sz*.6,p.sz*.85,p.sz*.75,0,p.sz);
+          ctx.bezierCurveTo(-p.sz*.85,p.sz*.75,-p.sz*.95,-p.sz*.6,0,-p.sz);
+          ctx.fillStyle=`rgba(244,158,184,${(tw*.56).toFixed(2)})`;
+          ctx.fill();ctx.restore();
+        }else{
+          /* Giọt dưỡng ẩm & lá xanh tinh khiết */
+          ctx.beginPath();ctx.arc(px,py,p.sz*.48,0,Math.PI*2);
+          ctx.fillStyle=`rgba(128,198,144,${(tw*.3).toFixed(2)})`;
+          ctx.strokeStyle=`rgba(255,255,255,${(tw*.65).toFixed(2)})`;ctx.lineWidth=1;
+          ctx.fill();ctx.stroke();
+        }
+      }
+    });
+
+    /* 2. Canvas Bộ tẩy lông: Bọt gel spa trong suốt có vệt sáng lấp lánh đổi màu theo 3 phiên bản */
+    runLazyCanvas('tl-fx-canvas',cTL,isMb=>Array.from({length:isMb?14:26},()=>({
+      x:Math.random(),y:Math.random(),
+      vy:.00028+Math.random()*.00048,r:5+Math.random()*13,
+      ph:Math.random()*Math.PI*2,sp:.018+Math.random()*.026
+    })),(ctx,W,H,pts,host)=>{
+      const v=host.getAttribute('data-vung')||'vungkin';
+      const col=v==='nach'?'232,148,176':v==='dathuong'?'112,178,236':'92,188,124';
+      for(const p of pts){
+        p.y-=p.vy; p.ph+=p.sp;
+        if(p.y<-.08){p.y=1.08;p.x=Math.random()}
+        const px=p.x*W+Math.sin(p.ph)*10, py=p.y*H, a=.3+.45*(.5+.5*Math.sin(p.ph));
+        ctx.beginPath();ctx.arc(px,py,p.r,0,Math.PI*2);
+        ctx.fillStyle=`rgba(${col},${(a*.18).toFixed(2)})`;
+        ctx.strokeStyle=`rgba(${col},${(a*.42).toFixed(2)})`;ctx.lineWidth=1.1;
+        ctx.fill();ctx.stroke();
+        /* Vệt phản chiếu ánh sáng trên giọt gel */
+        ctx.beginPath();ctx.arc(px-p.r*.32,py-p.r*.32,p.r*.22,0,Math.PI*2);
+        ctx.fillStyle=`rgba(255,255,255,${(a*.8).toFixed(2)})`;ctx.fill();
+      }
+    });
+
+    /* 3. Canvas Miếng dán đau bụng kinh: Hạt hơi ấm vàng đồng & dải nhiệt thảo dược dịu êm */
+    runLazyCanvas('md-fx-canvas',cMD,isMb=>Array.from({length:isMb?16:30},()=>({
+      x:Math.random(),y:Math.random(),
+      vy:.00026+Math.random()*.00044,r:2.5+Math.random()*6.5,
+      ph:Math.random()*Math.PI*2,sp:.02+Math.random()*.03
+    })),(ctx,W,H,pts)=>{
+      for(const p of pts){
+        p.y-=p.vy; p.ph+=p.sp;
+        if(p.y<-.06){p.y=1.06;p.x=Math.random()}
+        const px=p.x*W+Math.sin(p.ph)*14, py=p.y*H, a=.26+.58*(.5+.5*Math.sin(p.ph));
+        const grd=ctx.createRadialGradient(px,py,0,px,py,p.r*2.4);
+        grd.addColorStop(0,`rgba(255,232,168,${a.toFixed(2)})`);
+        grd.addColorStop(.5,`rgba(222,146,58,${(a*.42).toFixed(2)})`);
+        grd.addColorStop(1,'rgba(222,146,58,0)');
+        ctx.fillStyle=grd;ctx.beginPath();ctx.arc(px,py,p.r*2.4,0,Math.PI*2);ctx.fill();
+      }
+    });
+
+    /* 4. Canvas Vòng tròn pha lê (#sp): Hạt ánh sáng & sao 4 cánh tự đổi sắc theo 4 dòng sản phẩm */
+    const vongDinh=document.getElementById('vong');
+    runLazyCanvas('vong-fx-canvas',vongDinh,isMb=>Array.from({length:isMb?14:26},(_,i)=>({
+      x:Math.random(),y:Math.random(),
+      vy:.00018+Math.random()*.00028,vx:(Math.random()-.5)*.00014,
+      r:i%3===0?5+Math.random()*4:2.5+Math.random()*6,star:i%3===0,
+      ph:Math.random()*Math.PI*2,sp:.022+Math.random()*.028
+    })),(ctx,W,H,pts)=>{
+      const th=vongSec?vongSec.getAttribute('data-theme'):'son';
+      const rgb=th==='bloom'?'232,126,162':th==='taylong'?'92,178,118':th==='miengdan'?'224,154,72':'212,158,108';
+      for(const p of pts){
+        p.y-=p.vy; p.x+=p.vx; p.ph+=p.sp;
+        if(p.y<-.06){p.y=1.06;p.x=Math.random()}
+        if(p.x<-.05)p.x=1.05; if(p.x>1.05)p.x=-.05;
+        const px=p.x*W, py=p.y*H, tw=.3+.7*(.5+.5*Math.sin(p.ph));
+        if(p.star){
+          ctx.save();ctx.translate(px,py);
+          ctx.fillStyle=`rgba(255,253,248,${(tw*.9).toFixed(2)})`;
+          ctx.beginPath();
+          const r=p.r*(.7+.35*tw);
+          for(let k=0;k<8;k++){const rr=k%2===0?r:r*.22,a=k*Math.PI/4;k?ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):ctx.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}
+          ctx.closePath();ctx.fill();ctx.restore();
+        }else{
+          ctx.beginPath();ctx.arc(px,py,p.r,0,Math.PI*2);
+          ctx.fillStyle=`rgba(${rgb},${(tw*.26).toFixed(2)})`;ctx.fill();
+        }
+      }
+    });
+
+    /* 5. Kinetic Scroll Reveal Choreography cho toàn bộ 47 trang (mượt GPU, không bao giờ kẹt ẩn) */
+    const addReveal=(sel,cls,staggerMax)=>{
+      const nodes=[...document.querySelectorAll(sel)].filter(el=>!el.classList.contains('hien')&&!el.closest('.hero-slider'));
+      nodes.forEach((el,i)=>{
+        el.classList.add(cls);
+        if(staggerMax){el.style.transitionDelay=((i%staggerMax)*60)+'ms'}
+      });
+    };
+    addReveal('.son-dau,.bloom-nd,.tl-nd,.md-nd,.vong-header,.award-text,.vtv-info,.order-head,.dau-trang-con h1','ob-reveal',0);
+    addReveal('.bloom-khung-anh,.tl-anh-nen,.md-khung-anh,.vtv-stage,.award-card,.the-blog .anh-b','ob-curtain',3);
+    addReveal('.bf-card,.moc-lt,.tl-pillar,.vi-thuoc,.the,.the-cn,.award-stats > div','ob-reveal',4);
+    addReveal('.son-trai,.son-phai','ob-reveal',2);
+
+    const revNodes=[...document.querySelectorAll('.ob-reveal,.ob-left,.ob-right,.ob-curtain')];
+    if(revNodes.length){
+      const checkVis=()=>{
+        for(const el of revNodes){
+          if(el.classList.contains('ob-in'))continue;
+          const r=el.getBoundingClientRect();
+          if(r.top<innerHeight*1.04&&r.bottom>-40){el.classList.add('ob-in')}
+        }
+      };
+      const ro=new IntersectionObserver(es=>{
+        es.forEach(en=>{
+          if(en.isIntersecting){
+            en.target.classList.add('ob-in');
+            ro.unobserve(en.target);
+          }
+        });
+      },{threshold:.02,rootMargin:'40px 0px 40px 0px'});
+      revNodes.forEach(el=>ro.observe(el));
+      checkVis();
+      addEventListener('scroll',checkVis,{passive:true});
+      addEventListener('resize',checkVis,{passive:true});
+    }
+
+    /* 6. Hiệu ứng đếm số mượt mà (Top 10 · 19+ · 99%) khi cuộn tới */
+    const cntNodes=[...document.querySelectorAll('[data-count]')];
+    if(cntNodes.length){
+      const co=new IntersectionObserver(es=>{
+        es.forEach(en=>{
+          if(!en.isIntersecting)return;
+          const el=en.target, target=+el.dataset.count||0;
+          co.unobserve(el);
+          if(!target)return;
+          const t0=performance.now(), dur=900;
+          const step=now=>{
+            const k=Math.min(1,(now-t0)/dur);
+            const eased=1-Math.pow(1-k,3);
+            el.textContent=String(Math.max(1,Math.round(target*eased)));
+            if(k<1)requestAnimationFrame(step);
+            else el.textContent=String(target);
+          };
+          requestAnimationFrame(step);
+        });
+      },{threshold:.3});
+      cntNodes.forEach(el=>co.observe(el));
+    }
+
+    /* 7. Chiều sâu 3 lớp theo chuột cho Hero + 3D Silk-Tilt & Glare cho thẻ (CHỈ Desktop chuột mịn) */
+    if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+      if(hs){
+        let tx=0,ty=0,cx=0,cy=0,hRaf=0;
+        const stepHero=()=>{
+          cx+=(tx-cx)*.09; cy+=(ty-cy)*.09;
+          hs.style.setProperty('--hx',cx.toFixed(1)+'px');
+          hs.style.setProperty('--hy',cy.toFixed(1)+'px');
+          if(Math.abs(tx-cx)>.08||Math.abs(ty-cy)>.08)hRaf=requestAnimationFrame(stepHero);
+          else hRaf=0;
+        };
+        hs.addEventListener('pointermove',e=>{
+          const r=hs.getBoundingClientRect();
+          tx=((e.clientX-r.left)/Math.max(1,r.width)-.5)*16;
+          ty=((e.clientY-r.top)/Math.max(1,r.height)-.5)*12;
+          if(!hRaf)hRaf=requestAnimationFrame(stepHero);
+        });
+        hs.addEventListener('pointerleave',()=>{tx=0;ty=0;if(!hRaf)hRaf=requestAnimationFrame(stepHero)});
+      }
+      document.querySelectorAll('.the,.op-card,.award-card,.the-blog,.bai,.moc-lt,.tl-pillar,.bf-card').forEach(card=>{
+        card.classList.add('ob-tilt');
+        card.addEventListener('pointermove',e=>{
+          const r=card.getBoundingClientRect();
+          const px=(e.clientX-r.left)/Math.max(1,r.width);
+          const py=(e.clientY-r.top)/Math.max(1,r.height);
+          card.style.setProperty('--gx',(px*100).toFixed(1)+'%');
+          card.style.setProperty('--gy',(py*100).toFixed(1)+'%');
+          const rx=((.5-py)*5.5).toFixed(2);
+          const ry=((px-.5)*5.5).toFixed(2);
+          card.style.transform=`perspective(850px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+        });
+        card.addEventListener('pointerleave',()=>{card.style.transform=''});
+      });
+    }
+
+    /* 8. Sao 4 cánh champagne bung nhẹ khi chạm đổi mùi / phiên bản / thêm giỏ (Desktop & Mobile) */
+    const spawnSparks=(x,y)=>{
+      if(!x&&!y)return;
+      for(let i=0;i<6;i++){
+        const sp=document.createElement('span');
+        sp.className='ob-spark';
+        const ang=(Math.PI*2*i/6)+(Math.random()-.5)*.45;
+        const dist=22+Math.random()*28;
+        const dx=Math.cos(ang)*dist, dy=Math.sin(ang)*dist;
+        sp.style.left=(x-6)+'px'; sp.style.top=(y-6)+'px';
+        document.body.appendChild(sp);
+        if(sp.animate){
+          const a=sp.animate([
+            {transform:'translate(0,0) scale(.4) rotate(0deg)',opacity:1},
+            {transform:`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(1.1) rotate(90deg)`,opacity:0}
+          ],{duration:480+Math.random()*140,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+          a.onfinish=()=>sp.remove();
+        }else{setTimeout(()=>sp.remove(),480)}
+      }
+    };
+    document.addEventListener('click',e=>{
+      const trg=e.target.closest('.hs-tab,.son-tab,.son-bottle,.bloom-jar,.bloom-tab,.tl-mini,.tl-tab,.cap-tab,.vong-tab,.ocat-tab,.chot-btn,[data-opd],[data-add]');
+      if(!trg)return;
+      const r=trg.getBoundingClientRect();
+      const cx=e.clientX||r.left+r.width/2, cy=e.clientY||r.top+r.height/2;
+      spawnSparks(cx,cy);
+    });
   }
 })();
