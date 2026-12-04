@@ -140,10 +140,10 @@
   }
 
   const DANH_MUC_TIM=[
-    {ten:'Combo 3 Son nước hoa vùng kín Obaria',mo:'Trọn bộ Desire · Muse · Grace · Tiết kiệm 378k',anh:'concept-son.jpg',slug:'combo-3-combo-son-nuoc-hoa-vung-kin-obaria',tu:'combo bo 3 son nuoc hoa vung kin obaria desire muse grace'},
-    {ten:'Son nước hoa vùng kín Obaria Desire 10ml',mo:'★ Bản Đặc Biệt · Ngọt ấm hẹn hò · SensFeel™ for Her',anh:'cat-desire.webp',slug:'son-nuoc-hoa-vung-kin-obaria-desire',tu:'son nuoc hoa vung kin desire do ruou buoi toi hen ho cap doi sensfeel ban dac biet'},
-    {ten:'Son nước hoa vùng kín Obaria Muse 10ml',mo:'Trong trẻo hằng ngày · Không cồn · YogaBiotics™',anh:'cat-muse.webp',slug:'son-nuoc-hoa-vung-kin-obaria-muse',tu:'son nuoc hoa vung kin muse hong hang ngay di lam le hoa hong'},
-    {ten:'Son nước hoa vùng kín Obaria Grace 10ml',mo:'Thanh lịch sang trọng · Hoa cam, hoa nhài, quả óc chó',anh:'cat-grace.webp',slug:'son-nuoc-hoa-vung-kin-obaria-grace',tu:'son nuoc hoa vung kin grace vang dong di lam gap khach hoa cam nhai'},
+    {ten:'Combo 3 Son nước hoa vùng kín Obaria',mo:'Lưu hương lên đến 48h · Trọn bộ Desire · Muse · Grace',anh:'concept-son.jpg',slug:'combo-3-combo-son-nuoc-hoa-vung-kin-obaria',tu:'combo bo 3 son nuoc hoa vung kin obaria desire muse grace 48h luu huong'},
+    {ten:'Son nước hoa vùng kín Obaria Desire 10ml',mo:'★ Bản Đặc Biệt · Lưu hương 48h · SensFeel™ for Her',anh:'cat-desire.webp',slug:'son-nuoc-hoa-vung-kin-obaria-desire',tu:'son nuoc hoa vung kin desire do ruou buoi toi hen ho cap doi sensfeel ban dac biet 48h luu huong'},
+    {ten:'Son nước hoa vùng kín Obaria Muse 10ml',mo:'Trong trẻo hằng ngày · Lưu hương 48h · 0% cồn',anh:'cat-muse.webp',slug:'son-nuoc-hoa-vung-kin-obaria-muse',tu:'son nuoc hoa vung kin muse hong hang ngay di lam le hoa hong 48h luu huong'},
+    {ten:'Son nước hoa vùng kín Obaria Grace 10ml',mo:'Thanh lịch sang trọng · Lưu hương 48h · 0% cồn',anh:'cat-grace.webp',slug:'son-nuoc-hoa-vung-kin-obaria-grace',tu:'son nuoc hoa vung kin grace vang dong di lam gap khach hoa cam nhai 48h luu huong'},
     {ten:'Kem làm hồng vùng kín Obaria Bloom Premium 50g',mo:'★ Bản Đặc Biệt hộp hồng · SensFeel™ & Menthol mát lạnh',anh:'cat-bloom-prem.webp',slug:'kem-duong-hong-vung-kin-obaria-bloom-premium',tu:'kem lam hong duong hong vung kin bloom premium hop hong cao cap sensfeel menthol ban dac biet'},
     {ten:'Kem làm hồng vùng kín Obaria Bloom 50g',mo:'Bản Thường hộp xanh · Dịu ẩm mỗi ngày · 4 chốt chăm sóc',anh:'cat-bloom-single.webp',slug:'kem-duong-hong-vung-kin-obaria-bloom',tu:'kem lam hong duong hong vung kin bloom hop xanh sang da 4 chot'},
     {ten:'Miếng dán đau bụng kinh Obaria',mo:'Hộp 6 miếng (3 túi zip) · 6 vị thảo dược Đông y · Ấm êm kín đáo',anh:'cat-miengdan.webp',slug:'mieng-dan-dau-bung-kinh-thao-duoc-obaria',tu:'mieng dan dau bung kinh obaria ngay dau thao duoc ngai cuu gung que dong y'},
@@ -755,7 +755,7 @@
   if(cacThe.length){
     const NHOM_INFO={
       'tat-ca':{h:'Danh mục sản phẩm Obaria',p:'Trọn bộ 4 dòng sản phẩm chăm sóc vùng riêng tư theo quy chuẩn dược phẩm: Son nước hoa vùng kín Obaria, Kem làm hồng vùng kín Obaria Bloom, Miếng dán đau bụng kinh Obaria và Bộ sản phẩm tẩy lông Obaria.'},
-      'son':{h:'Son nước hoa vùng kín Obaria',p:'Trọn bộ 3 sắc hương không cồn (Combo 3 · Desire · Muse · Grace) thiết kế đầu bi lăn 10ml tinh tế và kín đáo.'},
+      'son':{h:'Son nước hoa vùng kín Obaria',p:'Trọn bộ 3 sắc hương không cồn (Combo 3 · Desire · Muse · Grace) thiết kế đầu bi lăn 10ml tinh tế, lưu hương lên đến 48h (tùy vị trí dùng, chất liệu vải và sinh hoạt).'},
       'bloom':{h:'Kem làm hồng vùng kín Obaria Bloom',p:'Gồm Bản Đặc Biệt Bloom Premium (SensFeel™ & Menthol mát lạnh) và Bloom Thường dịu ẩm, khuyên dùng theo lộ trình 3 tháng.'},
       'mieng-dan':{h:'Miếng dán đau bụng kinh Obaria',p:'Cao dán thảo dược phối hợp 6 vị Đông y theo 3 cặp Ấm – Thông – Đúng chỗ, làm ấm bụng êm dịu và hỗ trợ giảm đau bụng trong kỳ kinh nguyệt.'},
       'tay-long':{h:'Bộ sản phẩm tẩy lông Obaria',p:'Kết hợp Muối Canxi lành tính tinh khiết 99% nhập khẩu từ Đức và chiết xuất thảo dược dịu mát: Kem tẩy lông vùng kín Lô Hội, Kem tẩy lông Trà Xanh và Kem tẩy lông Cúc La Mã.'}
@@ -990,7 +990,7 @@
       notes:[
         {sm:'Điểm nổi bật 01',h:'Đủ 3 sắc hương tinh tế',p:'Muse trong trẻo hằng ngày, Grace sang trọng đi làm và Desire (Bản Đặc Biệt) ngọt ấm hẹn hò.'},
         {sm:'Điểm nổi bật 02',h:'Đầu bi lăn 10ml không cồn',p:'Nhỏ gọn kín đáo như thỏi son, dịu nhẹ cho da nhạy cảm và dùng tiết kiệm 3–4 tháng.'},
-        {sm:'Điểm nổi bật 03',h:'Lưu hương thanh lịch',p:'Công thức dịu nhẹ không nồng gắt, giữ sắc hương tinh tế và tự tin suốt cả ngày dài.'}
+        {sm:'Điểm nổi bật 03',h:'Lưu hương lên đến 48h',p:'Công thức đậm đặc dịu nhẹ không nồng gắt, giữ sắc hương thanh lịch lên đến 48h (tùy vị trí dùng, chất liệu vải và sinh hoạt).'}
       ]
     },
     {

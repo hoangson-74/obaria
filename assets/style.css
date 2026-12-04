@@ -807,11 +807,11 @@ main{padding-top:112px}
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
 }
 .son-spec-row{
-  display:grid;grid-template-columns:1fr 1fr;gap:18px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
   padding-bottom:16px;border-bottom:1px solid rgba(243,213,168,.2);
 }
-.son-spec-row b{display:block;font-family:"Playfair Display",serif;font-size:28px;color:var(--vang-sang);line-height:1.05}
-.son-spec-row span{display:block;font-size:14px;color:rgba(255,245,240,.86);margin-top:5px;line-height:1.55}
+.son-spec-row b{display:block;font-family:"Playfair Display",serif;font-size:25px;color:var(--vang-sang);line-height:1.05}
+.son-spec-row span{display:block;font-size:12.5px;color:rgba(255,245,240,.88);margin-top:5px;line-height:1.48}
 .son-spec-key{padding-top:14px;font-size:14.5px;color:#FFF7EE;line-height:1.6}
 
 /* Đàn hương giữa: vòng hào quang phun sương + 3 CHAI + 3 NGUYÊN LIỆU THẬT ĐỔI THEO MÙI */
@@ -2448,6 +2448,11 @@ main{padding-top:112px}
   .son-ing img{width:40px;height:40px}
   .son-ing span{font-size:10.5px;padding:0;background:none;border:0;box-shadow:none;text-align:center;line-height:1.25}
   .son-trai h3{font-size:23px;line-height:1.24}
+  .son-spec-card{padding:14px;border-radius:18px}
+  .son-spec-row{grid-template-columns:repeat(3,1fr);gap:10px;padding-bottom:12px}
+  .son-spec-row b{font-size:21px}
+  .son-spec-row span{font-size:11.5px;line-height:1.38}
+  .son-spec-key{font-size:13px;padding-top:11px}
   .son-thong-so{padding:14px;border-radius:18px;margin-top:14px}
   .thap-box{padding:14px;border-radius:18px;gap:10px}
   .tang-item{padding:10px 12px;gap:10px}
