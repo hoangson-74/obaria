@@ -84,6 +84,45 @@
     });
   }
 
+  /* ===== HERO SLIDER 4 SẢN PHẨM ĐỦ PHIÊN BẢN (AUTOPLAY + HAIRLINE PROGRESS + SWIPE) ===== */
+  const hs=document.getElementById('hero-slider');
+  if(hs){
+    const slides=[...hs.querySelectorAll('.hs-slide')];
+    const tabs=[...hs.querySelectorAll('.hs-tabs .hs-tab')];
+    const demEl=document.getElementById('hs-dem');
+    const prevBtn=document.getElementById('hs-prev');
+    const nextBtn=document.getElementById('hs-next');
+    let cur=0, timer=null, paused=false;
+    const DUR=6500;
+    const restartProg=idx=>{
+      const bar=tabs[idx]&&tabs[idx].querySelector('.hs-prog i');
+      if(!bar)return;
+      bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';
+    };
+    const show=idx=>{
+      cur=(idx+slides.length)%slides.length;
+      hs.dataset.theme=slides[cur].dataset.theme||'son';
+      slides.forEach((s,i)=>{s.classList.toggle('dang',i===cur);s.setAttribute('aria-hidden',String(i!==cur))});
+      tabs.forEach((d,i)=>{d.classList.toggle('dang',i===cur);d.setAttribute('aria-selected',String(i===cur))});
+      if(demEl)demEl.textContent=`0${cur+1} / 0${slides.length}`;
+      restartProg(cur);
+      clearInterval(timer);
+      if(!it&&!paused)timer=setInterval(()=>show(cur+1),DUR);
+    };
+    tabs.forEach((d,i)=>d.addEventListener('click',()=>show(i)));
+    if(prevBtn)prevBtn.addEventListener('click',()=>show(cur-1));
+    if(nextBtn)nextBtn.addEventListener('click',()=>show(cur+1));
+    hs.addEventListener('mouseenter',()=>{paused=true;hs.classList.add('tam-dung');clearInterval(timer)});
+    hs.addEventListener('mouseleave',()=>{paused=false;hs.classList.remove('tam-dung');if(!it){clearInterval(timer);timer=setInterval(()=>show(cur+1),DUR)}});
+    let tx=0;
+    hs.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+    hs.addEventListener('touchend',e=>{
+      const dx=e.changedTouches[0].clientX-tx;
+      if(Math.abs(dx)>44)show(dx<0?cur+1:cur-1);
+    },{passive:true});
+    if(!it)timer=setInterval(()=>show(cur+1),DUR);
+  }
+
   /* Menu điện thoại + Tìm kiếm nhanh trên toàn bộ 35 trang + Chuyển ngôn ngữ */
   const ngan=document.getElementById('ngan-menu');
   const moBtn=document.getElementById('mo-menu');
@@ -96,16 +135,16 @@
   }
 
   const DANH_MUC_TIM=[
-    {ten:'Son nước hoa vùng kín Obaria Muse 10ml',mo:'349.000đ · Trong trẻo hằng ngày · Không cồn · YogaBiotics™',anh:'cat-muse.webp',slug:'son-nuoc-hoa-vung-kin-obaria-muse',tu:'son nuoc hoa muse hong hang ngay di lam le hoa hong'},
-    {ten:'Son nước hoa vùng kín Obaria Grace 10ml',mo:'319.000đ · Thanh lịch đi làm · Hoa cam, hoa nhài, quả óc chó',anh:'cat-grace.webp',slug:'son-nuoc-hoa-vung-kin-obaria-grace',tu:'son nuoc hoa grace vang dong di lam gap khach hoa cam nhai'},
-    {ten:'Son nước hoa vùng kín Obaria Desire 10ml',mo:'369.000đ · Phiên bản đặc biệt hẹn hò · SensFeel™ for Her',anh:'cat-desire.webp',slug:'son-nuoc-hoa-vung-kin-obaria-desire',tu:'son nuoc hoa desire do ruou buoi toi hen ho cap doi sensfeel'},
-    {ten:'Bộ 3 đủ mood Son nước hoa Obaria (3 × 10ml)',mo:'889.000đ · Tiết kiệm 378k (~296k/thỏi) · Đổi hương mỗi dịp',anh:'concept-son.jpg',slug:'combo-3-combo-son-nuoc-hoa-vung-kin-obaria',tu:'combo bo 3 du mood son nuoc hoa muse grace desire'},
-    {ten:'Kem dưỡng hồng vùng kín Obaria Bloom 50g',mo:'549.000đ · Combo 3 hũ 1.535k · 4 chốt chăm sóc (604/26)',anh:'cat-bloom-single.webp',slug:'kem-duong-hong-vung-kin-obaria-bloom',tu:'kem duong hong bloom hop xanh sang da 4 chot'},
-    {ten:'Kem dưỡng hồng Obaria Bloom Premium 50g',mo:'649.000đ · Combo 3 hũ 1.834k · Thêm SensFeel™ & Menthol',anh:'cat-bloom-prem.webp',slug:'kem-duong-hong-vung-kin-obaria-bloom-premium',tu:'kem duong hong bloom premium hop hong cao cap sensfeel menthol'},
-    {ten:'Kem tẩy lông vùng kín Lô Hội Obaria 50g',mo:'299.000đ · Cho Nam & Nữ · Muối Canxi Đức 99% · 5–7 phút',anh:'cat-lohoi.webp',slug:'kem-tay-long-lo-hoi',tu:'kem tay long vung kin lo hoi muoi canxi duc nam nu'},
-    {ten:'Kem tẩy lông Trà Xanh Obaria 50g',mo:'Chiết xuất lá Trà Xanh · Dành cho vùng nách',anh:'cat-taylong.webp',slug:'kem-tay-long-tra-xanh-obaria',tu:'kem tay long tra xanh vung nach duoi canh tay'},
-    {ten:'Kem tẩy lông Cúc La Mã Obaria 50g',mo:'Chiết xuất Cúc La Mã · Dành cho tay chân da thường',anh:'cat-cuclama.webp',slug:'kem-tay-long-cuc-la-ma-obaria-giup-loai-bo-long-duong-am-va-lam-diu-da',tu:'kem tay long cuc la ma tay chan da thuong'},
-    {ten:'Miếng dán đau bụng kinh 6 vị thảo dược Obaria',mo:'179.000đ/hộp 6 miếng · Combo 3 hộp 389k · TBYT Loại A',anh:'cat-miengdan.webp',slug:'mieng-dan-dau-bung-kinh-thao-duoc-obaria',tu:'mieng dan dau bung kinh ngay dau thao duoc ngai cuu gung que dong y'}
+    {ten:'Son nước hoa vùng kín Obaria Muse 10ml',mo:'Trong trẻo hằng ngày · Không cồn · YogaBiotics™',anh:'cat-muse.webp',slug:'son-nuoc-hoa-vung-kin-obaria-muse',tu:'son nuoc hoa muse hong hang ngay di lam le hoa hong'},
+    {ten:'Son nước hoa vùng kín Obaria Grace 10ml',mo:'Thanh lịch đi làm · Hoa cam, hoa nhài, quả óc chó',anh:'cat-grace.webp',slug:'son-nuoc-hoa-vung-kin-obaria-grace',tu:'son nuoc hoa grace vang dong di lam gap khach hoa cam nhai'},
+    {ten:'Son nước hoa vùng kín Obaria Desire 10ml',mo:'Phiên bản đặc biệt hẹn hò · SensFeel™ for Her',anh:'cat-desire.webp',slug:'son-nuoc-hoa-vung-kin-obaria-desire',tu:'son nuoc hoa desire do ruou buoi toi hen ho cap doi sensfeel'},
+    {ten:'Bộ 3 đủ mood Son nước hoa Obaria (3 × 10ml)',mo:'Trọn bộ Muse · Grace · Desire · Đổi hương mỗi dịp',anh:'concept-son.jpg',slug:'combo-3-combo-son-nuoc-hoa-vung-kin-obaria',tu:'combo bo 3 du mood son nuoc hoa muse grace desire'},
+    {ten:'Kem dưỡng hồng vùng kín Obaria Bloom 50g',mo:'Hộp xanh · Dịu ẩm mỗi ngày · 4 chốt chăm sóc',anh:'cat-bloom-single.webp',slug:'kem-duong-hong-vung-kin-obaria-bloom',tu:'kem duong hong bloom hop xanh sang da 4 chot'},
+    {ten:'Kem dưỡng hồng Obaria Bloom Premium 50g',mo:'Hộp hồng · Thêm hương hoa nhài SensFeel™ & Menthol',anh:'cat-bloom-prem.webp',slug:'kem-duong-hong-vung-kin-obaria-bloom-premium',tu:'kem duong hong bloom premium hop hong cao cap sensfeel menthol'},
+    {ten:'Kem tẩy lông vùng kín Lô Hội Obaria 50g',mo:'Bộ sản phẩm tẩy lông · Cho Nam & Nữ · Sạch gọn 5–7 phút',anh:'cat-lohoi.webp',slug:'kem-tay-long-lo-hoi',tu:'bo san pham tay long kem tay long vung kin lo hoi muoi canxi nam nu'},
+    {ten:'Kem tẩy lông Trà Xanh Obaria 50g',mo:'Bộ sản phẩm tẩy lông · Chiết xuất lá Trà Xanh · Vùng nách',anh:'cat-taylong.webp',slug:'kem-tay-long-tra-xanh-obaria',tu:'bo san pham tay long kem tay long tra xanh vung nach duoi canh tay'},
+    {ten:'Kem tẩy lông Cúc La Mã Obaria 50g',mo:'Bộ sản phẩm tẩy lông · Chiết xuất Cúc La Mã · Tay chân',anh:'cat-cuclama.webp',slug:'kem-tay-long-cuc-la-ma-obaria-giup-loai-bo-long-duong-am-va-lam-diu-da',tu:'bo san pham tay long kem tay long cuc la ma tay chan da thuong'},
+    {ten:'Miếng dán đau bụng kinh 6 vị thảo dược Obaria',mo:'Hộp 6 miếng (3 túi zip) · 3 cặp Ấm – Thông – Đúng chỗ',anh:'cat-miengdan.webp',slug:'mieng-dan-dau-bung-kinh-thao-duoc-obaria',tu:'mieng dan dau bung kinh ngay dau thao duoc ngai cuu gung que dong y'}
   ];
   const boDau=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
   const ganTim=(formId,inpId,boxId)=>{
@@ -283,53 +322,49 @@
     });
   }
 
-  /* CONCEPT 01: PHÒNG HƯƠNG OBARIA (BIẾN HÓA 3 MÙI MUSE · GRACE · DESIRE) */
+  /* CONCEPT 01: PHÒNG HƯƠNG OBARIA — HIỆN ĐỦ 3 CHAI MUSE · GRACE · DESIRE & XOAY MƯỢT VÀO TÂM */
   const cSon=document.getElementById('world-son');
   if(cSon){
     const MUI={
       muse:{
-        mood:'MUSE · TRONG TRẺO · DÙNG HẰNG NGÀY · 349.000Đ',
+        mood:'MUSE · NHẸ NHÀNG · TRONG TRẺO HẰNG NGÀY',
         ten:'Obaria Muse — Nhẹ nhàng, trong trẻo mỗi ngày',
         mota:'Phù hợp nhất khi dùng hằng ngày: thơm nhẹ nhàng, không quá nồng, không phô trương. Đứng cách một mét không ai biết — chỉ vừa đủ để nàng thấy mình sạch thoáng, chỉn chu và tự tin hơn.',
-        key:'✦ YogaBiotics™ (Hàn Quốc) · Phiếu kiểm nghiệm Muse TP.260126.02 · Công bố 1036/25/CBMP-HY',
-        chai:'anh/cat-muse.webp',
+        key:'✦ YogaBiotics™ (Hàn Quốc) · Trong trẻo, tinh khôi, tự tin suốt ngày dài',
         t1:'Lê, hoa hồng, lá xanh, trái cây chín mọng, vỏ cam',
         t2:'Hoa hồng, diên vĩ, đào, hoa nhài, lan Nam Phi',
         t3:'Hổ phách, gỗ tuyết tùng, xạ hương, gỗ đàn hương',
         link:'san-pham/son-nuoc-hoa-vung-kin-obaria-muse/index.html',
-        cta:'xem chi tiết Muse · 349k'
+        cta:'Xem chi tiết Obaria Muse'
       },
       grace:{
-        mood:'GRACE · THANH LỊCH · ĐI LÀM GẶP KHÁCH · 319.000Đ',
+        mood:'GRACE · THANH LỊCH · ĐI LÀM GẶP KHÁCH',
         ten:'Obaria Grace — Thanh lịch, trưởng thành, sang nhẹ',
         mota:'Phù hợp nhất khi đi làm, gặp khách hàng hay đi tiệc cần sự chỉn chu. Hương hoa cam tinh khiết hòa cùng hoa nhài, quả óc chó dịu dàng — sang nhẹ và kín đáo ở cự ly gần.',
-        key:'✦ YogaBiotics™ (Hàn Quốc) · Phiếu kiểm nghiệm Grace TP.210126.04 · Công bố 1038/25/CBMP-HY',
-        chai:'anh/cat-grace.webp',
+        key:'✦ YogaBiotics™ (Hàn Quốc) · Thanh lịch, trưởng thành, sang nhẹ đầy khí chất',
         t1:'Hoa cam (sạch sẽ, tinh khiết)',
         t2:'Hoa nhài, quả óc chó (mềm mại, ngọt dịu)',
         t3:'Hoắc hương, đậu tonka, diên vĩ, benzoin (dịu dàng, chỉn chu)',
         link:'san-pham/son-nuoc-hoa-vung-kin-obaria-grace/index.html',
-        cta:'xem chi tiết Grace · 319k'
+        cta:'Xem chi tiết Obaria Grace'
       },
       desire:{
-        mood:'DESIRE · NGỌT ẤM · PHIÊN BẢN ĐẶC BIỆT CHO CẶP ĐÔI · 369.000Đ',
+        mood:'DESIRE · NGỌT ẤM · QUYẾN RŨ HẸN HÒ',
         ten:'Obaria Desire — Một đêm, ba tầng cảm xúc',
         mota:'Phiên bản đặc biệt dành riêng cho những buổi hẹn hò và khoảnh khắc riêng tư của hai người. Hương ngọt ấm, sâu lắng, chỉ tỏa ra khi ở cự ly thật gần — nồng nàn mà vẫn dịu nhẹ cho làn da.',
-        key:'✦ SensFeel™ for Her (Provital Tây Ban Nha) · Kiểm nghiệm riêng TP.260126.01 · Công bố 383/26/CBMP-HY',
-        chai:'anh/cat-desire.webp',
+        key:'✦ SensFeel™ for Her (Tây Ban Nha) · Ngọt ấm, sâu lắng, quyến rũ ở cự ly gần',
         t1:'Quýt, cam bergamot, tiêu đen, rum (Khi ánh mắt chạm nhau)',
         t2:'Nhài Sambac, mộc lan, hoa hồng, diên vĩ (Khi khoảng cách không còn)',
         t3:'Gỗ đàn hương, hoắc hương, đậu tonka, xạ hương trắng, hổ phách, benzoin',
         link:'san-pham/son-nuoc-hoa-vung-kin-obaria-desire/index.html',
-        cta:'xem chi tiết Desire · 369k'
+        cta:'Xem chi tiết Obaria Desire'
       }
     };
-    const chaiEl=document.getElementById('son-chai');
-    cSon.querySelectorAll('.son-tab').forEach(btn=>btn.addEventListener('click',()=>{
-      const k=btn.dataset.mui;
+    const chonMui=k=>{
       const d=MUI[k];if(!d)return;
       cSon.setAttribute('data-mui',k);
-      cSon.querySelectorAll('.son-tab').forEach(x=>{x.classList.toggle('dang',x===btn);x.setAttribute('aria-selected',String(x===btn))});
+      cSon.querySelectorAll('.son-tab').forEach(x=>{const on=x.dataset.mui===k;x.classList.toggle('dang',on);x.setAttribute('aria-selected',String(on))});
+      cSon.querySelectorAll('.son-bottle').forEach(x=>x.classList.toggle('dang',x.dataset.mui===k));
       document.getElementById('son-mood').textContent=d.mood;
       document.getElementById('son-ten').textContent=d.ten;
       document.getElementById('son-mota').textContent=d.mota;
@@ -338,36 +373,33 @@
       document.getElementById('son-t2').textContent=d.t2;
       document.getElementById('son-t3').textContent=d.t3;
       const cta=document.getElementById('son-cta');cta.href=d.link;cta.textContent=d.cta;
-      if(chaiEl){chaiEl.classList.add('doi-anh');setTimeout(()=>{chaiEl.src=d.chai;chaiEl.alt=d.ten;chaiEl.classList.remove('doi-anh')},180)}
-    }));
+    };
+    cSon.querySelectorAll('.son-tab, .son-bottle').forEach(btn=>btn.addEventListener('click',()=>chonMui(btn.dataset.mui)));
   }
 
-  /* CONCEPT 02: LAB DƯỠNG HỒNG OBARIA BLOOM ↔ BLOOM PREMIUM */
+  /* CONCEPT 02: KEM DƯỠNG HỒNG OBARIA BLOOM — HIỆN ĐỦ 2 PHIÊN BẢN THƯỜNG & PREMIUM */
   const cBloom=document.getElementById('world-bloom');
   if(cBloom){
     const BL={
       thuong:{
-        hu:'anh/cat-bloom-single.webp',
-        ten:'Obaria Bloom Thường · 549.000đ',
-        so:'Hũ 50g · Combo 3 hũ: 1.535.000đ · Sở Y tế 604/26/CBMP-HY',
-        note:'<b>Bản thường — Đẹp dịu dàng mỗi ngày (549.000đ · Combo 3 hũ 1.535.000đ):</b> Ưu tiên dưỡng ẩm và chăm da trọn bộ 4 chốt mỗi ngày tại nhà, kín đáo — không ai cần biết.',
+        ten:'Obaria Bloom Thường (50g)',
+        so:'Hộp xanh · Dịu ẩm, sáng mịn và hồng dịu dàng mỗi ngày',
+        note:'<b>Bản thường — Đẹp dịu dàng mỗi ngày:</b> Ưu tiên dưỡng ẩm, làm mềm và chăm da trọn bộ 4 chốt mỗi ngày tại nhà, kín đáo — không ai cần biết.',
         link:'san-pham/kem-duong-hong-vung-kin-obaria-bloom/index.html',
-        cta:'xem Bloom Thường · 549k'
+        cta:'Xem chi tiết Bloom Thường'
       },
       premium:{
-        hu:'anh/cat-bloom-prem.webp',
-        ten:'Obaria Bloom Premium · 649.000đ',
-        so:'Hũ 50g · Combo 3 hũ: 1.834.000đ · Sở Y tế 669/26/CBMP-HY',
-        note:'<b>Bản đặc biệt — Không chỉ dưỡng hồng, mà còn là trải nghiệm quyến rũ (649.000đ · Combo 3 hũ 1.834.000đ):</b> Giữ trọn nền 4 chốt của Bloom, bổ sung <b>SensFeel™ for Her (Tây Ban Nha)</b> sắc hương nữ tính và <b>Menthol</b> mát lạnh tức thì.',
+        ten:'Obaria Bloom Premium (50g)',
+        so:'Hộp hồng · Thêm hương hoa nhài SensFeel™ & Menthol mát lạnh',
+        note:'<b>Bản đặc biệt — Không chỉ dưỡng hồng, mà còn là trải nghiệm quyến rũ:</b> Giữ trọn nền 4 chốt của Bloom, bổ sung <b>SensFeel™ for Her (Tây Ban Nha)</b> sắc hương nữ tính và <b>Menthol</b> mát lạnh tức thì.',
         link:'san-pham/kem-duong-hong-vung-kin-obaria-bloom-premium/index.html',
-        cta:'xem Bloom Premium · 649k'
+        cta:'Xem chi tiết Bloom Premium'
       }
     };
-    cBloom.querySelectorAll('.bloom-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    cBloom.querySelectorAll('.bloom-jar').forEach(btn=>btn.addEventListener('click',()=>{
       const k=btn.dataset.ban, d=BL[k];if(!d)return;
       cBloom.setAttribute('data-ban',k);
-      cBloom.querySelectorAll('.bloom-btn').forEach(x=>x.classList.toggle('dang',x===btn));
-      document.getElementById('bloom-hu').src=d.hu;
+      cBloom.querySelectorAll('.bloom-jar').forEach(x=>{const on=x.dataset.ban===k;x.classList.toggle('dang',on);x.setAttribute('aria-selected',String(on))});
       document.getElementById('bloom-hu-ten').textContent=d.ten;
       document.getElementById('bloom-so').textContent=d.so;
       document.getElementById('bloom-prem-note').innerHTML=d.note;
@@ -375,58 +407,51 @@
       const cta2=document.getElementById('bloom-cta-2');
       if(cta2){
         cta2.href=k==='premium'?'san-pham/kem-duong-hong-vung-kin-obaria-bloom/index.html':'san-pham/kem-duong-hong-vung-kin-obaria-bloom-premium/index.html';
-        cta2.textContent=k==='premium'?'xem bản Bloom xanh':'xem bản Premium';
+        cta2.textContent=k==='premium'?'Xem chi tiết Bloom Thường':'Xem chi tiết Bloom Premium';
       }
     }));
   }
 
-  /* CONCEPT 03: SPA DỊU MÁT CHUẨN ĐỨC — CHUYỂN 3 VÙNG (LÔ HỘI · TRÀ XANH · CÚC LA MÃ) */
+  /* CONCEPT 03: BỘ SẢN PHẨM TẨY LÔNG OBARIA — HIỆN ĐỦ 3 TUÝP LÔ HỘI · TRÀ XANH · CÚC LA MÃ */
   const cTL=document.getElementById('world-taylong');
   if(cTL){
     const VUNG={
       vungkin:{
-        tag:'03 · Dành cho cả Nam & Nữ · 299.000đ · Combo 2 cặp đôi 549k',
-        ten:'Sạch thoáng vùng riêng — Tự tin diện đủ (Nam & Nữ)',
-        mota:'Nam giới gọn gàng chỉn chu, nữ giới mịn màng tự tin diện bikini. Lô hội — "ly nước mát" cho làn da vùng kín kết hợp bộ ba Dịu – Mát – Mềm và Zinc Ricinoleate khử mùi hắc để mở nắp thơm nhẹ, thư thái suốt lúc chờ kem.',
+        tag:'03 · Bộ sản phẩm tẩy lông Obaria · Êm ái · Dịu mát · Cho Nam & Nữ',
+        ten:'Bộ sản phẩm tẩy lông — Sạch thoáng vùng riêng (Nam & Nữ)',
+        mota:'Đầy đủ các phiên bản riêng cho từng vùng da cùng định hướng chu trình dưỡng dịu sau tẩy. Phiên bản Lô Hội vùng kín giúp nam giới gọn gàng chỉn chu, nữ giới mịn màng tự tin — kết hợp bộ ba Dịu – Mát – Mềm và Zinc Ricinoleate khử mùi hắc để mở nắp thơm nhẹ.',
         nen:'anh/concept-tay-long.jpg',
-        tuyp:'anh/cat-lohoi.webp',
-        nhan:'Lô Hội 50g · 299.000đ',
         link:'san-pham/kem-tay-long-lo-hoi/index.html',
-        cta:'xem Kem tẩy lông Lô Hội · 299k'
+        cta:'Xem chi tiết Lô Hội Vùng kín'
       },
       nach:{
-        tag:'03 · Dành riêng vùng da dưới cánh tay',
+        tag:'03 · Bộ sản phẩm tẩy lông · Dành riêng vùng da dưới cánh tay',
         ten:'Kem tẩy lông Trà Xanh Obaria (Vùng nách)',
         mota:'Chiết xuất lá Trà Xanh dịu nhẹ giúp loại bỏ lông vùng nách gọn gàng trong 5–7 phút, giữ bề mặt da dưới cánh tay thoáng sạch, mịn màng mà không trầy xước như dao cạo.',
         nen:'anh/concept-traxanh.jpg',
-        tuyp:'anh/cat-taylong.webp',
-        nhan:'Tuýp Trà Xanh · Vùng nách',
         link:'san-pham/kem-tay-long-tra-xanh-obaria/index.html',
-        cta:'xem Kem tẩy lông Trà Xanh'
+        cta:'Xem chi tiết Trà Xanh Vùng nách'
       },
       taychan:{
-        tag:'03 · Dành cho da thường vùng tay, chân',
+        tag:'03 · Bộ sản phẩm tẩy lông · Dành cho da thường vùng tay, chân',
         ten:'Kem tẩy lông Cúc La Mã Obaria (Da thường)',
         mota:'Chiết xuất hoa Cúc La Mã lành tính kết hợp dưỡng ẩm dịu nhẹ, làm sạch lông tay chân nhanh gọn trong 5–7 phút để làn da ẩm mượt và lông mọc lại mềm mại hơn.',
         nen:'anh/concept-cuclama.jpg',
-        tuyp:'anh/cat-cuclama.webp',
-        nhan:'Tuýp Cúc La Mã · Tay chân',
         link:'san-pham/kem-tay-long-cuc-la-ma-obaria-giup-loai-bo-long-duong-am-va-lam-diu-da/index.html',
-        cta:'xem Kem tẩy lông Cúc La Mã'
+        cta:'Xem chi tiết Cúc La Mã Tay chân'
       }
     };
-    cTL.querySelectorAll('.tl-tab').forEach(btn=>btn.addEventListener('click',()=>{
-      const k=btn.dataset.vung, d=VUNG[k];if(!d)return;
+    const chonVung=k=>{
+      const d=VUNG[k];if(!d)return;
       cTL.setAttribute('data-vung',k);
-      cTL.querySelectorAll('.tl-tab').forEach(x=>x.classList.toggle('dang',x===btn));
+      cTL.querySelectorAll('.tl-tab, .tl-mini').forEach(x=>x.classList.toggle('dang',x.dataset.vung===k));
       document.getElementById('tl-tag').textContent=d.tag;
       document.getElementById('tl-ten').textContent=d.ten;
       document.getElementById('tl-mota').textContent=d.mota;
       document.getElementById('tl-nen').src=d.nen;
-      document.getElementById('tl-tuyp').src=d.tuyp;
-      document.getElementById('tl-tuyp-nhan').textContent=d.nhan;
       const cta=document.getElementById('tl-cta');cta.href=d.link;cta.textContent=d.cta;
-    }));
+    };
+    cTL.querySelectorAll('.tl-tab, .tl-mini').forEach(btn=>btn.addEventListener('click',()=>chonVung(btn.dataset.vung)));
   }
 
   /* CONCEPT 04: HƠI ẤM 6 VỊ ĐÔNG Y — CHUYỂN 3 CẶP ẤM · THÔNG · ĐÚNG CHỖ */
